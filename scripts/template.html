@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripl'XL · Comparer les croisements</title>
+<meta name="claude:search" content="Page Tripl'XL : bovins croisés issus de mères Jersiaise, Normande et Prim'Holstein et d'un père Angus, nourris à l'herbe. On coche les croisements à comparer et la page indique s'il y a une différence démontrée sur les performances de croissance, la composition de la carcasse, la qualité sensorielle et la qualité nutritionnelle. Page compacte avec barres de notes sur 100.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE : simple, direct, pour des éleveurs
+   IDEA : une fiche d'essai d'une page
+   PICTURE : les barres de comparaison, juste sous le plan de l'essai
+   COLOUR : blanc, vert prairie, une couleur par croisement
+   TYPE : Barlow pour les titres, police système pour le texte
+   LAYOUT : en-tête avec logos, bandeau du plan, comparaison 2 x 2 */
+:root{color-scheme:light;--bg:#f7f6f1;--card:#ffffff;--ink:#17211b;--muted:#5b665f;--line:#e2e0d6;--track:#ebe9e1;--green:#1d4a35;--on:#f3f0e4;--s1:#257de0;--s2:#f47230;--s3:#00b894;--yes:#1d4a35}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111513;--card:#1a201d;--ink:#eef0ec;--muted:#a4ada7;--line:#2e3632;--track:#29302c;--green:#0f2a1e;--on:#eef0ec;--s1:#338ced;--s2:#e76624;--s3:#00a888;--yes:#7cc79f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111513;--card:#1a201d;--ink:#eef0ec;--muted:#a4ada7;--line:#2e3632;--track:#29302c;--green:#0f2a1e;--on:#eef0ec;--s1:#338ced;--s2:#e76624;--s3:#00a888;--yes:#7cc79f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.wm{font-family:Barlow,system-ui,sans-serif}
+.in{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.muted{color:var(--muted)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:0;flex:none}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;color:#17211b;border-bottom:1px solid #e2e0d6}
+.top .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:8px}
+.top h1{font-size:clamp(34px,5vw,46px);line-height:1;margin:0;font-weight:700;letter-spacing:-.01em}
+.top h1 + p{margin:2px 0 0;font-size:15px;color:#5b665f}
+.logos{margin-left:auto;display:flex;align-items:center;gap:26px}
+.logos img{display:block;width:auto}
+@media (max-width:560px){.logos{margin-left:0;gap:20px}}
+</style>
+<header class="top"><div class="in">
+  <div><h1>Tripl'XL</h1><p>Croisements Angus sur vaches laitières, alimentation à l'herbe</p></div>
+  <div class="logos"><img src="/*LOGO_INRAE*/" alt="INRAE" style="height:32px"><img src="/*LOGO_BSA*/" alt="Bordeaux Sciences Agro" style="height:68px"></div>
+</div></header>
+
+<style>
+.plan{background:var(--green);color:var(--on)}
+.plan .in{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;padding-block:9px;font-size:14px}
+.plan .grp{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.plan .lab{font-size:12.5px;opacity:.75;font-weight:600}
+.plan b{font-family:Barlow,sans-serif;font-size:18px}
+.plan .op{font-family:Barlow,sans-serif;font-size:20px;font-weight:700;opacity:.8}
+.plan .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 10px}
+</style>
+<section class="plan" aria-label="Plan de l'essai"><div class="in" id="plan"></div></section>
+
+<style>
+main{padding-block:16px 28px}
+.choose{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.choose .t{font-weight:600;margin-right:4px}
+.choose button{font:inherit;font-size:15.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--muted)}
+.choose button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.choose button[aria-pressed=false] .dot{opacity:.35}
+.choose button:focus-visible{outline:3px solid var(--yes);outline-offset:2px}
+.hint{font-size:13.5px;color:var(--muted);min-height:20px;margin:4px 0 6px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+.dim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.dim .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dim h2{font-size:19px;margin:0;line-height:1.2}
+.v{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.v.yes{background:var(--yes);color:var(--card)}
+.v.no{border:1.5px solid var(--line);color:var(--muted)}
+.say{margin:6px 0 4px;font-size:14.5px}
+.row{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr) 34px;gap:10px;align-items:center;margin:6px 0}
+.row .nm{font-size:14px}
+.trk{height:12px;background:var(--track);border-radius:6px;position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:6px;transition:width .3s}
+.row .n{font-family:Barlow,sans-serif;font-weight:700;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:6px}
+details>summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--yes);list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-weight:700;font-size:14px}
+details[open]>summary::before{content:"−"}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.n{white-space:nowrap}
+.ok{display:block;font-size:12px;font-weight:700;color:var(--yes)}
+.foot{font-size:13px;color:var(--muted);margin:14px 0 0}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:center;margin-bottom:8px}
+@media (max-width:760px){.top2{grid-template-columns:minmax(0,1fr)}}
+.ov{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 4px}
+.ov figcaption{font-size:12.5px;font-weight:600;color:var(--muted)}
+.rad svg{display:block;width:100%;height:auto;overflow:visible}
+.rad text{fill:var(--muted);font-size:11px}
+.dz{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:4px}.dz .rad{max-width:340px;margin:0 auto;width:100%}
+td.ck{width:28px;padding-right:0}td.ck input{width:18px;height:18px;accent-color:var(--yes);margin:2px 0 0}
+tr.off td:not(.ck){opacity:.45}
+.unit{font-size:12px;color:var(--muted);display:block}
+.whatif{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 14px}
+.whatif>summary{font-size:17px;font-family:Barlow,system-ui,sans-serif}
+.wic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:6px 0 4px}
+@media (max-width:760px){.wic{grid-template-columns:minmax(0,1fr)}}
+.wic .lab{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true]{border-color:var(--ink);font-weight:700;background:var(--card)}
+.wv{font-family:Barlow,sans-serif;font-size:24px;font-weight:700}
+.wic input[type=range]{width:100%;accent-color:var(--yes);height:30px}
+.wires{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin-top:6px}
+@media (max-width:760px){.wires{grid-template-columns:minmax(0,1fr)}}
+.wrow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 74px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.wrow .trk{overflow:visible}.wrow .mk{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.wrow .n{text-align:right;font-family:Barlow,sans-serif;font-weight:700;font-size:16px;white-space:nowrap}
+.dl{font-size:12.5px;font-weight:600;margin-left:4px}.dl.up{color:var(--yes)}.dl.dn{color:#c2410c}
+.eh{font-size:15px;margin:12px 0 4px}
+.eff{font-size:14px}.eff tr.fade td{color:var(--muted)}
+.tg{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+.tg.t2{background:var(--yes);color:var(--card)}.tg.t1{border:1.5px solid #c2410c;color:#c2410c}.tg.t0{border:1.5px solid var(--line);color:var(--muted);font-weight:500}
+.inf{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 10px;background:var(--bg)}
+.inf h3{font-size:15px;margin:0 0 6px}
+.irow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px;margin:3px 0}
+.irow.gone span{text-decoration:line-through;opacity:.5}.irow.gone .itrk{opacity:.35}
+.itrk{height:8px;background:var(--track);border-radius:4px;overflow:hidden}.itrk div{height:100%;background:var(--ink);border-radius:4px}
+.sl{display:block;font-size:14px;margin-top:8px}.sl input{width:100%;accent-color:var(--yes);height:28px}
+</style>
+<main><div class="in">
+  <div class="top2">
+    <div>
+      <div class="choose" id="choose"></div>
+      <div class="hint" id="hint"></div>
+      <p class="foot" style="margin-top:4px">Notes sur 100 : 0 = le moins favorable, 100 = le plus favorable, selon les bornes fixées par l'équipe. « Différence démontrée » : écart trop grand pour être dû au hasard, en tenant compte du sexe et du lot d'abattage. Moyennes génisses et bœufs confondus. Dans « Détail des mesures », décochez une variable pour la retirer de la note.</p>
+    </div>
+    <figure class="ov"><figcaption>Vue d'ensemble</figcaption><div id="radar"></div></figure>
+  </div>
+  <div class="res" id="res"></div>
+  <details class="whatif" id="whatif"><summary>Et si… on change le PV, le GMQ ou l'âge à l'abattage ?</summary>
+    <div class="wic" id="wiCtrl"></div><div id="wiRes"></div>
+    <p class="foot" style="margin-top:8px">Effets moyens observés dans l'essai, à croisement, sexe et lot d'abattage égaux. Seuls les effets démontrés (corrigés pour le nombre de mesures testées) sont appliqués. Ce sont des liens observés, pas des preuves de cause. Le curseur reste dans la plage observée pour ce croisement.</p>
+  </details>
+</div></main>
+
+<script>
+/*DATA*/
+</script>
+<script>
+{
+'use strict';
+const CROS=['15x17','56x17','66x17'];
+const MOM={'15x17':'Jersiaise','56x17':'Normande','66x17':"Prim'Holstein"};
+const COL={'15x17':'var(--s1)','56x17':'var(--s2)','66x17':'var(--s3)'};
+const name=c=>MOM[c]+' × Angus';
+const DIMS=[{k:'perf',n:'Performances de croissance',s:'Croissance'},{k:'carc',n:'Composition de la carcasse',s:'Carcasse'},{k:'senso',n:'Qualité sensorielle',s:'Sensorielle'},{k:'nutri',n:'Qualité nutritionnelle',s:'Nutritionnelle'}];
+const LAB={PV:['PV avant abattage','kg',0,'PV'],GMQ:['GMQ en finition','kg/j',2,'GMQ'],Carcasse:['Poids de carcasse froide','kg',0,'Carcasse'],
+ Cisaillement:['Force de cisaillement (viande cuite)','daN',1,'Cisaillement'],Tend_init:['Tendreté initiale','/10',1,'Tend. init.'],Tend_glob:['Tendreté globale','/10',1,'Tend. glob.'],
+ Jutos_init:['Jutosité initiale','/10',1,'Jut. init.'],Jutos_glob:['Jutosité globale','/10',1,'Jut. glob.'],Flav_typ:['Flaveur typique','/10',1,'Flav. typ.'],Flav_anor:['Flaveur anormale','/10',1,'Flav. anor.'],Res_mast:['Résidu de mastication','/10',1,'Résidu'],
+ AGS:['AGS (acides gras saturés)','%',1,'AGS'],AGMI:['AGMI (acides gras mono-insaturés)','%',1,'AGMI'],AGPI:['AGPI (acides gras poly-insaturés)','%',1,'AGPI'],Lipides:['Lipides totaux','mg/100 g muscle',1,'Lipides'],
+ n6n3:['AGPI n-6 / AGPI n-3','ratio',2,'n-6/n-3'],C182C183:['C18:2 n-6 / C18:3 n-3','ratio',2,'C18:2/C18:3'],VitA:['Vit A','µg/g frais',3,'Vit A'],VitE:['Vit E','µg/g frais',1,'Vit E']};
+const B=DEFAULT_BOUNDS;
+let sel=CROS.slice();
+const ON=Object.fromEntries(B.map(b=>[b.key,true]));
+const fmt=(x,d=0)=>x==null||isNaN(x)?'n.d.':x.toFixed(d).replace('.',',').replace('-','−');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function des(x,b){if(x==null||b.hi===b.lo)return null;return Math.min(1,Math.max(0,(x-b.lo)/(b.hi-b.lo)));}
+function gmean(v){let s=0,n=0;for(const x of v){if(x==null)continue;if(x<=0)return 0;s+=Math.log(x);n++;}return n&&n*2>=v.length?Math.exp(s/n):null;}
+const act=k=>B.filter(b=>b.dim===k&&ON[b.key]);
+function pred(k,c,sx,g){const m=MODELS.models[k];const x=[1,c==='56x17'?1:0,c==='66x17'?1:0,sx==='M'?1:0].concat(MODELS.lots.slice(1).map(()=>1/MODELS.lots.length));if(m.gmq)x.push(g);return x.reduce((a,v,i)=>a+v*m.b[i],0);}
+const VAL=Object.fromEntries(CROS.map(c=>{const v={};B.forEach(b=>{let t=0;['F','M'].forEach(s=>{const g=MODELS.gmqByProfile[c+'|'+s][0];t+=b.key==='GMQ'?g:pred(b.key,c,s,g);});v[b.key]=t/2;});return [c,v];}));
+const score=(c,k)=>gmean(act(k).map(b=>des(VAL[c][b.key],b)));
+const RNG={};B.forEach(b=>{const v=DATA.map(r=>des(r[b.key],b)).filter(x=>x!=null);RNG[b.key]=[Math.min(...v),Math.max(...v)];});
+function dimRange(k){const bs=act(k);const v=DATA.map(r=>gmean(bs.map(b=>des(r[b.key],b)))).filter(x=>x!=null);return [Math.min(...v),Math.max(...v)];}
+const sc01=(v,r)=>v==null?0:Math.min(1,Math.max(0,(v-r[0])/((r[1]-r[0])||1)));
+const goodUp=k=>{const b=B.find(x=>x.key===k);return b.hi>=b.lo;};
+
+/* statistics: OLS, F and t tests, FDR (Benjamini-Hochberg) */
+function inv(M){const n=M.length,A=M.map((r,i)=>r.concat(Array.from({length:n},(_,j)=>i===j?1:0)));
+  for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];const d=A[i][i];for(let j=0;j<2*n;j++)A[i][j]/=d;
+    for(let r=0;r<n;r++)if(r!==i){const f=A[r][i];if(f)for(let j=0;j<2*n;j++)A[r][j]-=f*A[i][j];}}return A.map(r=>r.slice(n));}
+function ols(X,y){const p=X[0].length,XtX=Array.from({length:p},()=>Array(p).fill(0)),Xty=Array(p).fill(0);
+  X.forEach((x,i)=>{for(let a=0;a<p;a++){Xty[a]+=x[a]*y[i];for(let c=0;c<p;c++)XtX[a][c]+=x[a]*x[c];}});
+  const iv=inv(XtX),b=iv.map(r=>r.reduce((s,v,j)=>s+v*Xty[j],0));let sse=0;X.forEach((x,i)=>{const e=y[i]-x.reduce((s,v,j)=>s+v*b[j],0);sse+=e*e;});
+  return{b,iv,sse,df:y.length-p};}
+function lgamma(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);let s=1.000000000190015;for(const ci of c)s+=ci/++y;return -t+Math.log(2.5066282746310005*s/x);}
+function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;const F=1e-300;if(Math.abs(d)<F)d=F;d=1/d;let h=d;for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-14)break;}return h;}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+const pF=(F,d1,d2)=>F<=0?1:ibeta(d2/2,d1/2,d2/(d2+d1*F));
+const pT=(t,df)=>ibeta(df/2,0.5,df/(df+t*t));
+function fdr(ps){const idx=ps.map((p,i)=>[p,i]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0]),m=idx.length,out=ps.slice();let run=1;for(let r=m-1;r>=0;r--){const [p,i]=idx[r];run=Math.min(run,p*m/(r+1));out[i]=Math.min(1,run);}return out;}
+/* lot d'abattage en effet fixe, le premier lot sert de reference */
+const LOTS=MODELS.lots.slice(1),NP=4+LOTS.length;
+const XC=r=>[1,r.Croisement==='56x17'?1:0,r.Croisement==='66x17'?1:0,r.Sexe==='M'?1:0].concat(LOTS.map(l=>r.Lot===l?1:0));
+const cv=i=>Array.from({length:NP},(_,j)=>j===i?1:0);
+const CV={'15x17':cv(-1),'56x17':cv(1),'66x17':cv(2)};
+function dimTest(k,keys){
+  const bs=keys?B.filter(b=>keys.includes(b.key)):act(k);if(!bs.length)return null;
+  const rows=[],y=[];DATA.forEach(r=>{const v=gmean(bs.map(b=>des(r[b.key],b)));if(v!=null){rows.push(r);y.push(v);}});
+  const full=ols(rows.map(XC),y),red=ols(rows.map(r=>{const x=XC(r);return [x[0]].concat(x.slice(3));}),y);
+  const s2=full.sse/full.df,F=((red.sse-full.sse)/2)/s2;
+  const pair=(a,b)=>{const c=CV[a].map((v,i)=>v-CV[b][i]);const est=c.reduce((s,v,i)=>s+v*full.b[i],0);let q=0;for(let i=0;i<NP;i++)for(let j=0;j<NP;j++)q+=c[i]*full.iv[i][j]*c[j];return pT(est/Math.sqrt(s2*q),full.df);};
+  return{global:pF(F,2,full.df),pairs:{'15x17|56x17':pair('15x17','56x17'),'15x17|66x17':pair('15x17','66x17'),'56x17|66x17':pair('56x17','66x17')}};
+}
+let TEST={},PADJ={};
+function runTests(){DIMS.forEach(d=>TEST[d.k]=dimTest(d.k));
+  const raw=DIMS.map(d=>{const t=TEST[d.k];if(!t)return null;return sel.length===3?t.global:t.pairs[CROS.filter(c=>sel.includes(c)).join('|')];});
+  const adj=fdr(raw);DIMS.forEach((d,i)=>PADJ[d.k]=adj[i]);}
+const pairKey=()=>CROS.filter(c=>sel.includes(c)).join('|');
+function rawP(k,keys){const t=dimTest(k,keys);if(!t)return null;return sel.length===3?t.global:t.pairs[pairKey()];}
+const lg=p=>-Math.log10(Math.max(p,1e-300));
+function influence(k){const all=B.filter(b=>b.dim===k).map(b=>b.key);if(all.length<2)return [];const base=lg(rawP(k,all));
+  return all.map(key=>({key,v:base-lg(rawP(k,all.filter(x=>x!==key)))})).sort((a,b)=>b.v-a.v);}
+function steps(k,order){const others=DIMS.filter(d=>d.k!==k).map(d=>rawP(d.k,act(d.k).map(b=>b.key)));const all=order.map(o=>o.key);
+  return all.slice(0,-1).map((_,n)=>{const keep=all.slice(n);const ps=[rawP(k,keep)].concat(others);return fdr(ps)[0];});}
+const REM={},INF={};
+function varPadj(k){if(sel.length===3)return MODELS.sig[k].padj;return MODELS.sigPair[CROS.filter(c=>sel.includes(c)).join('|')][k];}
+function distinct(k){if(sel.length!==3||!TEST[k])return null;const prs=Object.entries(TEST[k].pairs).filter(([,p])=>p<0.05).map(([x])=>x.split('|'));
+  for(const c of CROS){if(prs.length===2&&prs.every(pr=>pr.includes(c)))return c;}return null;}
+
+/* radar */
+function radar(axes,series,size,raws){const W=size,H=Math.round(size*0.78),cx=W/2,cy=H/2+2,R=Math.min(H/2-20,W/2-80),n=axes.length;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v];};
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique en étoile">`;
+  [0.25,0.5,0.75,1].forEach(g=>{s+=`<polygon points="${axes.map((_,i)=>pt(i,g).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`;});
+  axes.forEach((a,i)=>{const [x,y]=pt(i,1);const side=Math.abs(x-cx)<6?0:(x<cx?-1:1);const lx=x+side*7,ly=side===0?(y<cy?y-8:y+15):y+4;
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly}" text-anchor="${side===0?'middle':side<0?'end':'start'}">${esc(a)}</text>`;});
+  series.forEach(([c,vals],si)=>{s+=`<polygon points="${vals.map((v,i)=>pt(i,v||0).join(',')).join(' ')}" fill="${COL[c]}" fill-opacity=".10" stroke="${COL[c]}" stroke-width="2" stroke-linejoin="round"/>`;
+    vals.forEach((v,i)=>{const [x,y]=pt(i,v||0);const rv=raws?raws[si][i]:v;s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${COL[c]}" stroke="var(--card)" stroke-width="1.5"><title>${esc(MOM[c])} : ${fmt((rv||0)*100)} sur 100</title></circle>`;});});
+  return `<div class="rad">${s}</svg></div>`;}
+
+/* plan */
+const N=DATA.length,F=DATA.filter(r=>r.Sexe==='F').length,cnt=c=>DATA.filter(r=>r.Croisement===c).length;
+document.getElementById('plan').innerHTML=`
+ <div class="box"><div class="grp"><span class="lab">Mères</span>${CROS.map(c=>`<span><span class="dot" style="background:${COL[c]}"></span>${MOM[c]} <span style="opacity:.75">(${cnt(c)})</span></span>`).join('')}</div></div>
+ <span class="op" aria-hidden="true">×</span>
+ <div class="box"><div class="grp"><span class="lab">Père</span><b>Angus</b></div></div>
+ <span class="op" aria-hidden="true">→</span>
+ <div class="box"><div class="grp"><span><b>${N}</b> bovins croisés : ${F} génisses, ${N-F} bœufs</span></div></div>
+ <div class="box"><div class="grp"><span class="lab">Finition</span><span>ensilage d'herbe et BRE · 96 à 158&nbsp;j · 10 à 11&nbsp;kg&nbsp;MS/j</span></div></div>`;
+
+/* choose */
+const host=document.getElementById('choose');
+function renderChoose(){host.innerHTML='<span class="t">Comparer :</span>'+CROS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${sel.includes(c)}"><span class="dot" style="background:${COL[c]};margin:0"></span>${esc(name(c))}</button>`).join('');
+  host.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.c,h=document.getElementById('hint');if(sel.includes(c)){if(sel.length===2){h.textContent='Gardez au moins deux croisements.';return;}sel=sel.filter(x=>x!==c);}else sel=CROS.filter(x=>x===c||sel.includes(x));h.textContent='';renderChoose();update();});}
+
+function say(d){
+  if(!(PADJ[d.k]<0.05))return 'Écarts trop faibles pour conclure : ces croisements se valent.';
+  const key={perf:['PV','kg de PV'],carc:['Carcasse','kg de carcasse froide']}[d.k];
+  const useKey=key&&ON[key[0]];
+  const val=c=>useKey?VAL[c][key[0]]:score(c,d.k)*100,unit=useKey?key[1]:'points sur 100';
+  const dc=distinct(d.k);
+  if(dc){const ds=sel.filter(c=>c!==dc).map(o=>val(dc)-val(o));const a=Math.min(...ds.map(Math.abs)),b=Math.max(...ds.map(Math.abs));
+    return `${esc(name(dc))} : ${fmt(a)}${Math.round(a)!==Math.round(b)?' à '+fmt(b):''} ${unit} ${ds[0]>0?'de plus':'de moins'} que les deux autres.`;}
+  if(sel.length===2){const [a,b]=sel;const df=val(a)-val(b),hi=df>0?a:b,lo=df>0?b:a;return `${esc(name(hi))} : ${fmt(Math.abs(df))} ${unit} de plus que ${esc(name(lo))}.`;}
+  return 'Au moins un croisement se distingue des autres.';
+}
+const OPEN={};
+function renderRes(){
+  const DR=Object.fromEntries(DIMS.map(d=>[d.k,dimRange(d.k)]));
+  document.getElementById('radar').innerHTML=radar(DIMS.map(d=>d.s),sel.map(c=>[c,DIMS.map(d=>sc01(score(c,d.k),DR[d.k]))]),300,sel.map(c=>DIMS.map(d=>score(c,d.k))));
+  const host=document.getElementById('res');
+  host.innerHTML=DIMS.map(d=>{const yes=PADJ[d.k]<0.05,bs=B.filter(b=>b.dim===d.k),na=act(d.k).length;
+    const bars=sel.map(c=>{const v=score(c,d.k);return `<div class="row"><span class="nm">${esc(MOM[c])}</span><div class="trk"><div class="fill" style="width:${(v||0)*100}%;background:${COL[c]}"></div></div><span class="n">${fmt(v*100)}</span></div>`;}).join('');
+    const tbl=`<table><tr><th></th><th>Mesure</th>${sel.map(c=>`<th class="n"><span class="dot" style="background:${COL[c]};margin-right:4px"></span>${esc(MOM[c])}</th>`).join('')}</tr>`+bs.map(b=>{const [l,u,dec]=LAB[b.key];const v=sel.map(c=>VAL[c][b.key]);const best=goodUp(b.key)?Math.max(...v):Math.min(...v);const lock=ON[b.key]&&na===1;
+      return `<tr class="${ON[b.key]?'':'off'}"><td class="ck"><input type="checkbox" data-k="${b.key}" ${ON[b.key]?'checked':''} ${lock?'disabled title="Il faut au moins une mesure par dimension"':''} aria-label="Compter ${esc(l)} dans la note"></td><td>${esc(l)}<span class="unit">${esc(u)}</span>${varPadj(b.key)<0.05?'<span class="ok">différence démontrée</span>':''}</td>${v.map(x=>`<td class="n">${Math.abs(x-best)<1e-9?'<b>'+fmt(x,dec)+'</b>':fmt(x,dec)}</td>`).join('')}</tr>`;}).join('')+'</table>';
+    const ax=act(d.k);const rad=ax.length>=3?radar(ax.map(b=>LAB[b.key][3]),sel.map(c=>[c,ax.map(b=>sc01(des(VAL[c][b.key],b),RNG[b.key]))]),340,sel.map(c=>ax.map(b=>des(VAL[c][b.key],b)))):'';
+    const inf=INF[d.k]=influence(d.k);const mx=Math.max(...inf.map(o=>o.v),1e-9);
+    let infl='';
+    if(inf.length>=2){const st=steps(d.k,inf);let last=-1;st.forEach((p,n)=>{if(p<0.05&&last===n-1)last=n;});
+      const nm=REM[d.k]||0;
+      const msg=st[0]>=0.05?'Même avec toutes les mesures, pas de différence démontrée.':last===st.length-1?`La différence reste démontrée même en ne gardant qu'une mesure.`:`La différence reste démontrée tant qu'on retire au plus ${last} mesure${last>1?'s':''} ; au-delà, elle disparaît.`;
+      infl=`<div class="inf"><h3>Ce qui fait la différence entre croisements</h3>${inf.map((o,i)=>`<div class="irow ${i<nm?'gone':''}"><span>${i+1}. ${esc(LAB[o.key][0])}</span><div class="itrk"><div style="width:${Math.max(0,o.v)/mx*100}%"></div></div></div>`).join('')}
+        <label class="sl">Retirer les <b class="nmv">${nm}</b> plus influente${nm>1?'s':''}<input type="range" min="0" max="${inf.length-1}" step="1" value="${nm}" data-k="${d.k}" aria-label="Nombre de mesures retirées"></label>
+        <p class="foot" style="margin:2px 0 0">${msg}</p></div>`;}
+    return `<article class="dim"><div class="hd"><h2>${d.n}</h2><span class="v ${yes?'yes':'no'}">${yes?'Différence démontrée':'Pas de différence'}</span></div><p class="say">${say(d)}</p>${bars}<details data-k="${d.k}" ${OPEN[d.k]?'open':''}><summary>Détail des mesures</summary>${infl}<div class="${rad?'dz':''}">${rad?rad+'<p class="foot" style="margin:0;text-align:center">Axes : de la valeur la plus basse à la plus haute observée chez les animaux.</p>':''}<div>${tbl}<p class="foot" style="margin-top:6px">Cochée = comptée dans la note : ${na} mesure${na>1?'s':''} sur ${bs.length}.${d.k==='senso'?' daN (décanewton) : force nécessaire pour couper la viande cuite ; plus elle est basse, plus la viande est tendre.':''}</p></div></div></details></article>`;}).join('');
+  host.querySelectorAll('details').forEach(dt=>dt.addEventListener('toggle',()=>{OPEN[dt.dataset.k]=dt.open;}));
+  host.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.onchange=()=>{ON[cb.dataset.k]=cb.checked;update();});
+  host.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{const l=r.closest('.sl').querySelector('.nmv');if(l)l.textContent=r.value;});
+  host.querySelectorAll('input[type=range]').forEach(r=>r.onchange=()=>{const k=r.dataset.k,n=+r.value;REM[k]=n;const ord=INF[k].map(o=>o.key);ord.forEach((key,i)=>ON[key]=i>=n);update();
+    const nr=document.querySelector(`input[type=range][data-k="${k}"]`);if(nr)nr.focus();});
+}
+/* what-if */
+const LEVL={PV:['PV avant abattage','kg',0,5,50,'+50 kg de PV'],GMQ:['GMQ en finition','kg/j',2,0.01,0.1,'+0,1 kg/j de GMQ'],Age:["Âge à l'abattage",'mois',1,0.1,1,'+1 mois']};
+const wi={c:'15x17',L:'GMQ',v:null};
+const wStart=()=>wi.L==='Age'?MODELS.leverRange[wi.c].Age[2]:VAL[wi.c][wi.L];
+function wiVals(){const v=Object.assign({},VAL[wi.c]),d=wi.v-wStart(),E=MODELS.levers[wi.L];
+  if(wi.L!=='Age')v[wi.L]=wi.v;Object.entries(E).forEach(([k,e])=>{if(e.padj<0.05)v[k]=VAL[wi.c][k]+e.b*d;});return v;}
+const sc2=(vals,k)=>gmean(act(k).map(b=>des(vals[b.key],b)));
+function renderWiCtrl(){const r=MODELS.leverRange[wi.c][wi.L],[ln,u,dec,step]=LEVL[wi.L];if(wi.v==null)wi.v=wStart();
+  document.getElementById('wiCtrl').innerHTML=`<div><span class="lab">Croisement</span><div class="seg" id="wiC">${CROS.map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===wi.c}"><span class="dot" style="background:${COL[c]};margin:0"></span>${esc(MOM[c])}</button>`).join('')}</div></div>
+   <div><span class="lab">Je fais varier</span><div class="seg" id="wiL">${Object.keys(LEVL).map(k=>`<button type="button" data-v="${k}" aria-pressed="${k===wi.L}">${esc(LEVL[k][0])}</button>`).join('')}</div></div>
+   <div><span class="lab">${esc(ln)}</span><span class="wv" id="wiV">${fmt(wi.v,dec)} ${esc(u)}</span><input type="range" id="wiS" min="${(Math.floor(r[0]/step)*step).toFixed(2)}" max="${(Math.ceil(r[1]/step)*step).toFixed(2)}" step="${step}" value="${wi.v}" aria-label="${esc(ln)}"><span class="foot" style="display:block;margin:0">Départ : ${fmt(wStart(),dec)} ${esc(u)} (moyenne du croisement) · <button type="button" id="wiBack" style="all:unset;cursor:pointer;color:var(--yes);font-weight:600;text-decoration:underline">revenir au départ</button></span></div>`;
+  document.querySelectorAll('#wiC button').forEach(b=>b.onclick=()=>{wi.c=b.dataset.v;wi.v=null;renderWiCtrl();renderWiRes();});
+  document.querySelectorAll('#wiL button').forEach(b=>b.onclick=()=>{wi.L=b.dataset.v;wi.v=null;renderWiCtrl();renderWiRes();});
+  const sl=document.getElementById('wiS');sl.oninput=()=>{wi.v=+sl.value;document.getElementById('wiV').textContent=fmt(wi.v,dec)+' '+u;renderWiRes();};
+  document.getElementById('wiBack').onclick=()=>{wi.v=null;renderWiCtrl();renderWiRes();};}
+function renderWiRes(){const nv=wiVals(),ov=VAL[wi.c],E=MODELS.levers[wi.L];
+  const rows=DIMS.map(d=>{const a=sc2(ov,d.k),b=sc2(nv,d.k);const df=Math.round((b-a)*100);
+    return `<div class="wrow"><span>${d.n}</span><div class="trk"><div class="fill" style="width:${(b||0)*100}%;background:${COL[wi.c]}"></div><div class="mk" style="left:calc(${(a||0)*100}% - 1.5px)"></div></div><span class="n">${fmt(b*100)}${df?`<span class="dl ${df>0?'up':'dn'}">${df>0?'+':'−'}${Math.abs(df)}</span>`:''}</span></div>`;}).join('');
+  const delta=wi.v-wStart(),moved=Math.abs(delta)>1e-9,stepV=LEVL[wi.L][4];
+  const f2=(x,dec)=>{const a=Math.abs(x),d=a>0&&a<1?Math.max(dec,2):dec;if(a<0.5*Math.pow(10,-d))return '≈ 0';return (x>0?'+':'−')+fmt(a,d);};
+  const rowsE=Object.entries(E).map(([k,e])=>({k,e,lab:e.padj<0.05?2:e.p<0.05?1:0})).sort((a,b)=>b.lab-a.lab||a.e.p-b.e.p);
+  const TAG=['<span class="tg t0">pas d\'effet net</span>','<span class="tg t1">tendance, peut être due au hasard</span>','<span class="tg t2">démontré</span>'];
+  const head=`<tr><th>Mesure</th><th class="n">Pour ${esc(LEVL[wi.L][5])}</th>${moved?`<th class="n">Avec votre réglage (${f2(delta,LEVL[wi.L][2])} ${esc(LEVL[wi.L][1])})</th>`:''}<th>Effet</th></tr>`;
+  const tr=({k,e,lab})=>{const [l,u,dec]=LAB[k];return `<tr class="${lab?'':'fade'}"><td>${esc(l)}<span class="unit">${esc(u)}</span></td><td class="n">${f2(e.b*stepV,dec)}</td>${moved?`<td class="n"><b>${f2(e.b*delta,dec)}</b></td>`:''}<td>${TAG[lab]}</td></tr>`;};
+  const main=rowsE.filter(r=>r.lab>0),rest=rowsE.filter(r=>r.lab===0);
+  const list=`<h3 class="eh">Les mesures qui bougent</h3>`+(main.length?`<table class="eff">${head}${main.map(tr).join('')}</table>`:`<p class="say">Aucune mesure ne bouge de façon démontrée, et aucune tendance.</p>`)+
+    (rest.length?`<details class="more" id="wiRest" ${WIREST?'open':''}><summary>Voir les ${rest.length} autres mesures (pas d'effet net)</summary><table class="eff">${head}${rest.map(tr).join('')}</table></details>`:'')+
+    `<p class="foot" style="margin-top:6px">Les notes sur 100 ci-dessus n'appliquent que les effets démontrés.${Object.values(E).some(e=>e.padj<0.05)?'':' '+esc(LEVL[wi.L][0])+" n'a d'effet démontré sur aucune autre mesure."}</p>`;
+  document.getElementById('wiRes').innerHTML=`<div class="wires">${rows}</div>${list}`;
+  const dr=document.getElementById('wiRest');if(dr)dr.addEventListener('toggle',()=>{WIREST=dr.open;});}
+let WIREST=false;
+function update(){runTests();renderRes();renderWiRes();}
+renderWiCtrl();
+renderChoose();update();
+window.__ts={VAL,score,PADJ:()=>PADJ,TEST:()=>TEST,setSel:s=>{sel=s;renderChoose();update();},setOn:(k,v)=>{ON[k]=v;update();}};
+}
+
+</script>
+</body>
+</html>

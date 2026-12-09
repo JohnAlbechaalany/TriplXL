@@ -1,0 +1,192 @@
+[
+ {
+  "key": "PV",
+  "label": "Poids vif avant abattage",
+  "dim": "perf",
+  "unit": "kg",
+  "dir": "up",
+  "lo": 250,
+  "hi": 850,
+  "src": "TCD l.57, max 850 confirmé par M.-P. Ellies"
+ },
+ {
+  "key": "GMQ",
+  "label": "GMQ de finition (5 dernières pesées)",
+  "dim": "perf",
+  "unit": "kg/j",
+  "dir": "up",
+  "lo": 0.3,
+  "hi": 2.0,
+  "src": "Borne basse TCD l.25 (Muriel Bonnet) ; borne haute relevée à 2 kg/j (GMQ observé jusqu'à 1,86)"
+ },
+ {
+  "key": "Carcasse",
+  "label": "Poids de carcasse froide",
+  "dim": "carc",
+  "unit": "kg",
+  "dir": "up",
+  "lo": 150,
+  "hi": 450,
+  "src": "TCD l.3 et l.14 (Gotoh et al.)"
+ },
+ {
+  "key": "Cisaillement",
+  "label": "Force de cisaillement, viande cuite",
+  "dim": "senso",
+  "unit": "daN",
+  "dir": "down",
+  "lo": 50,
+  "hi": 1,
+  "src": "TCD l.48"
+ },
+ {
+  "key": "Tend_init",
+  "label": "Tendreté initiale",
+  "dim": "senso",
+  "unit": "note /10",
+  "dir": "up",
+  "lo": 0,
+  "hi": 10,
+  "src": "TCD l.49"
+ },
+ {
+  "key": "Tend_glob",
+  "label": "Tendreté globale",
+  "dim": "senso",
+  "unit": "note /10",
+  "dir": "up",
+  "lo": 0,
+  "hi": 10,
+  "src": "TCD l.50"
+ },
+ {
+  "key": "Jutos_init",
+  "label": "Jutosité initiale",
+  "dim": "senso",
+  "unit": "note /10",
+  "dir": "up",
+  "lo": 0,
+  "hi": 10,
+  "src": "TCD l.51"
+ },
+ {
+  "key": "Jutos_glob",
+  "label": "Jutosité globale",
+  "dim": "senso",
+  "unit": "note /10",
+  "dir": "up",
+  "lo": 0,
+  "hi": 10,
+  "src": "TCD l.52"
+ },
+ {
+  "key": "Flav_typ",
+  "label": "Flaveur typique",
+  "dim": "senso",
+  "unit": "note /10",
+  "dir": "up",
+  "lo": 0,
+  "hi": 10,
+  "src": "TCD l.53"
+ },
+ {
+  "key": "Flav_anor",
+  "label": "Flaveur anormale (10 = aucune)",
+  "dim": "senso",
+  "unit": "note /10",
+  "dir": "up",
+  "lo": 0,
+  "hi": 10,
+  "src": "TCD l.54"
+ },
+ {
+  "key": "Res_mast",
+  "label": "Résidu de mastication (10 = aucun)",
+  "dim": "senso",
+  "unit": "note /10",
+  "dir": "up",
+  "lo": 0,
+  "hi": 10,
+  "src": "TCD l.55"
+ },
+ {
+  "key": "AGS",
+  "label": "Acides gras saturés (AGS)",
+  "dim": "nutri",
+  "unit": "% des AG",
+  "dir": "down",
+  "lo": 60,
+  "hi": 25,
+  "src": "TCD l.33"
+ },
+ {
+  "key": "AGMI",
+  "label": "Acides gras monoinsaturés (AGMI)",
+  "dim": "nutri",
+  "unit": "% des AG",
+  "dir": "up",
+  "lo": 25,
+  "hi": 60,
+  "src": "TCD l.34"
+ },
+ {
+  "key": "AGPI",
+  "label": "Acides gras polyinsaturés (AGPI)",
+  "dim": "nutri",
+  "unit": "% des AG",
+  "dir": "up",
+  "lo": 0,
+  "hi": 20,
+  "src": "TCD l.35"
+ },
+ {
+  "key": "Lipides",
+  "label": "Lipides totaux",
+  "dim": "nutri",
+  "unit": "g/100 g (à confirmer)",
+  "dir": "down",
+  "lo": 20,
+  "hi": 1,
+  "src": "TCD l.36"
+ },
+ {
+  "key": "n6n3",
+  "label": "Rapport AGPI n-6 / n-3",
+  "dim": "nutri",
+  "unit": "ratio",
+  "dir": "down",
+  "lo": 20,
+  "hi": 0.2,
+  "src": "TCD l.37"
+ },
+ {
+  "key": "C182C183",
+  "label": "Rapport C18:2 n-6 / C18:3 n-3",
+  "dim": "nutri",
+  "unit": "ratio",
+  "dir": "down",
+  "lo": 20,
+  "hi": 0.2,
+  "src": "TCD l.38"
+ },
+ {
+  "key": "VitA",
+  "label": "Vitamine A",
+  "dim": "nutri",
+  "unit": "µg/g frais",
+  "dir": "up",
+  "lo": 0,
+  "hi": 0.2,
+  "src": "TCD l.40 (étiquettes A et E inversées dans le TCD)"
+ },
+ {
+  "key": "VitE",
+  "label": "Vitamine E",
+  "dim": "nutri",
+  "unit": "µg/g frais",
+  "dir": "up",
+  "lo": 0,
+  "hi": 15,
+  "src": "TCD l.39 (étiquettes A et E inversées dans le TCD)"
+ }
+]
