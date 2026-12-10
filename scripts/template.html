@@ -55,11 +55,18 @@ h1,h2,h3,.wm{font-family:Barlow,system-ui,sans-serif}
 
 <style>
 main{padding-block:16px 28px}
-.choose{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.choose .t{font-weight:600;margin-right:4px}
-.choose button{font:inherit;font-size:15.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--muted)}
-.choose button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
-.choose button[aria-pressed=false] .dot{opacity:.35}
+.choose-t{font-weight:600;font-size:15px;margin-bottom:8px}
+.choose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.choose{grid-template-columns:minmax(0,1fr)}}
+.choose button{font:inherit;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--muted);text-align:left;position:relative;overflow:hidden}
+.choose button .bar{position:absolute;left:0;top:0;bottom:0;width:6px;opacity:.35}
+.choose button .nm{display:block;font-size:15.5px;font-weight:600;color:inherit}
+.choose button .sub{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.choose button .ck{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--card);flex:none}
+.choose button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.choose button[aria-pressed=true] .bar{opacity:1}
+.choose button[aria-pressed=true] .ck{background:var(--ink);border-color:var(--ink)}
+.choose button[aria-pressed=false] .nm{color:var(--muted)}
 .choose button:focus-visible{outline:3px solid var(--yes);outline-offset:2px}
 .hint{font-size:13.5px;color:var(--muted);min-height:20px;margin:4px 0 6px}
 .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -87,9 +94,10 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.n{white-space:nowrap}
 .ok{display:block;font-size:12px;font-weight:700;color:var(--yes)}
 .foot{font-size:13px;color:var(--muted);margin:14px 0 0}
-.top2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:center;margin-bottom:8px}
-@media (max-width:760px){.top2{grid-template-columns:minmax(0,1fr)}}
-.ov{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 4px}
+.top2{display:block;margin-bottom:12px}
+.ov{margin:14px auto 0;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 4px;transition:transform .25s ease,box-shadow .25s ease;transform-origin:center top;position:relative;z-index:1}
+@media (hover:hover){.ov:hover,.ov:focus-visible{transform:scale(1.35);box-shadow:0 12px 32px rgba(0,0,0,.16);z-index:5}}
+.ov:focus-visible{outline:3px solid var(--yes);outline-offset:2px}
 .ov figcaption{font-size:12.5px;font-weight:600;color:var(--muted)}
 .rad svg{display:block;width:100%;height:auto;overflow:visible}
 .rad text{fill:var(--muted);font-size:11px}
@@ -127,11 +135,12 @@ tr.off td:not(.ck){opacity:.45}
 <main><div class="in">
   <div class="top2">
     <div>
+      <div class="choose-t">Croisements à comparer</div>
       <div class="choose" id="choose"></div>
       <div class="hint" id="hint"></div>
       <p class="foot" style="margin-top:4px">Notes sur 100 : 0 = le moins favorable, 100 = le plus favorable, selon les bornes fixées par l'équipe. « Différence démontrée » : écart trop grand pour être dû au hasard, en tenant compte du sexe et du lot d'abattage. Moyennes génisses et bœufs confondus. Dans « Détail des mesures », décochez une variable pour la retirer de la note.</p>
     </div>
-    <figure class="ov"><figcaption>Vue d'ensemble</figcaption><div id="radar"></div></figure>
+    <figure class="ov" tabindex="0"><figcaption>Vue d'ensemble</figcaption><div id="radar"></div></figure>
   </div>
   <div class="res" id="res"></div>
   <details class="whatif" id="whatif"><summary>Et si… on change le PV, le GMQ ou l'âge à l'abattage ?</summary>
@@ -233,12 +242,11 @@ document.getElementById('plan').innerHTML=`
  <span class="op" aria-hidden="true">×</span>
  <div class="box"><div class="grp"><span class="lab">Père</span><b>Angus</b></div></div>
  <span class="op" aria-hidden="true">→</span>
- <div class="box"><div class="grp"><span><b>${N}</b> bovins croisés : ${F} génisses, ${N-F} bœufs</span></div></div>
- <div class="box"><div class="grp"><span class="lab">Finition</span><span>ensilage d'herbe et BRE · 96 à 158&nbsp;j · 10 à 11&nbsp;kg&nbsp;MS/j</span></div></div>`;
+ <div class="box"><div class="grp"><span><b>${N}</b> bovins croisés : ${F} génisses, ${N-F} bœufs</span></div></div>`;
 
 /* choose */
 const host=document.getElementById('choose');
-function renderChoose(){host.innerHTML='<span class="t">Comparer :</span>'+CROS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${sel.includes(c)}"><span class="dot" style="background:${COL[c]};margin:0"></span>${esc(name(c))}</button>`).join('');
+function renderChoose(){host.innerHTML=CROS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${sel.includes(c)}"><span class="bar" style="background:${COL[c]}"></span><span><span class="nm">${esc(name(c))}</span><span class="sub">${cnt(c)} animaux</span></span><span class="ck" aria-hidden="true">${sel.includes(c)?'✓':''}</span></button>`).join('');
   host.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.c,h=document.getElementById('hint');if(sel.includes(c)){if(sel.length===2){h.textContent='Gardez au moins deux croisements.';return;}sel=sel.filter(x=>x!==c);}else sel=CROS.filter(x=>x===c||sel.includes(x));h.textContent='';renderChoose();update();});}
 
 function say(d){
@@ -297,12 +305,12 @@ function renderWiRes(){const nv=wiVals(),ov=VAL[wi.c],E=MODELS.levers[wi.L];
     return `<div class="wrow"><span>${d.n}</span><div class="trk"><div class="fill" style="width:${(b||0)*100}%;background:${COL[wi.c]}"></div><div class="mk" style="left:calc(${(a||0)*100}% - 1.5px)"></div></div><span class="n">${fmt(b*100)}${df?`<span class="dl ${df>0?'up':'dn'}">${df>0?'+':'−'}${Math.abs(df)}</span>`:''}</span></div>`;}).join('');
   const delta=wi.v-wStart(),moved=Math.abs(delta)>1e-9,stepV=LEVL[wi.L][4];
   const f2=(x,dec)=>{const a=Math.abs(x),d=a>0&&a<1?Math.max(dec,2):dec;if(a<0.5*Math.pow(10,-d))return '≈ 0';return (x>0?'+':'−')+fmt(a,d);};
-  const rowsE=Object.entries(E).map(([k,e])=>({k,e,lab:e.padj<0.05?2:e.p<0.05?1:0})).sort((a,b)=>b.lab-a.lab||a.e.p-b.e.p);
-  const TAG=['<span class="tg t0">pas d\'effet net</span>','<span class="tg t1">tendance, peut être due au hasard</span>','<span class="tg t2">démontré</span>'];
+  const rowsE=Object.entries(E).map(([k,e])=>({k,e,lab:e.padj<0.05?2:0})).sort((a,b)=>b.lab-a.lab||a.e.p-b.e.p);
+  const TAG=['<span class="tg t0">pas d\'effet net</span>','','<span class="tg t2">démontré</span>'];
   const head=`<tr><th>Mesure</th><th class="n">Pour ${esc(LEVL[wi.L][5])}</th>${moved?`<th class="n">Avec votre réglage (${f2(delta,LEVL[wi.L][2])} ${esc(LEVL[wi.L][1])})</th>`:''}<th>Effet</th></tr>`;
   const tr=({k,e,lab})=>{const [l,u,dec]=LAB[k];return `<tr class="${lab?'':'fade'}"><td>${esc(l)}<span class="unit">${esc(u)}</span></td><td class="n">${f2(e.b*stepV,dec)}</td>${moved?`<td class="n"><b>${f2(e.b*delta,dec)}</b></td>`:''}<td>${TAG[lab]}</td></tr>`;};
   const main=rowsE.filter(r=>r.lab>0),rest=rowsE.filter(r=>r.lab===0);
-  const list=`<h3 class="eh">Les mesures qui bougent</h3>`+(main.length?`<table class="eff">${head}${main.map(tr).join('')}</table>`:`<p class="say">Aucune mesure ne bouge de façon démontrée, et aucune tendance.</p>`)+
+  const list=`<h3 class="eh">Les mesures qui bougent</h3>`+(main.length?`<table class="eff">${head}${main.map(tr).join('')}</table>`:`<p class="say">Aucune mesure ne bouge de façon démontrée.</p>`)+
     (rest.length?`<details class="more" id="wiRest" ${WIREST?'open':''}><summary>Voir les ${rest.length} autres mesures (pas d'effet net)</summary><table class="eff">${head}${rest.map(tr).join('')}</table></details>`:'')+
     `<p class="foot" style="margin-top:6px">Les notes sur 100 ci-dessus n'appliquent que les effets démontrés.${Object.values(E).some(e=>e.padj<0.05)?'':' '+esc(LEVL[wi.L][0])+" n'a d'effet démontré sur aucune autre mesure."}</p>`;
   document.getElementById('wiRes').innerHTML=`<div class="wires">${rows}</div>${list}`;
