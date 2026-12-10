@@ -113,6 +113,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.n{white-space:no
 .tile .tv small{font-size:14px;font-weight:600;color:var(--muted)}
 .tile .tc{font-size:12.5px;color:var(--muted)}
 .callout{border-left:4px solid var(--line);background:var(--bg);padding:10px 14px;border-radius:8px;font-size:14.5px}
+.tw{overflow-x:auto}
 .nolist{font-size:13.5px;color:var(--muted);margin:12px 0 0}
 .bhd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .btn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
@@ -347,7 +348,10 @@ function renderWiRes(){const nv=wiVals(),ov=VAL[wi.c],E=MODELS.levers[wi.L],[ln,
     :`<div class="callout"><b>Aucun effet démontré.</b> Changer ${esc(ln.toLowerCase())} ne modifie aucune autre mesure de façon démontrée.</div>`;
   const rows=DIMS.map(d=>{const a=sc2(ov,d.k),b=sc2(nv,d.k);const df=Math.round((b-a)*100);
     return `<div class="wrow"><span>${d.n}</span><div class="trk"><div class="fill" style="width:${(b||0)*100}%;background:${COL[wi.c]}"></div><div class="mk" style="left:calc(${(a||0)*100}% - 1.5px)"></div></div><span class="n">${fmt(b*100)}${df?`<span class="dl ${df>0?'up':'dn'}">${df>0?'+':'−'}${Math.abs(df)}</span>`:''}</span></div>`;}).join('');
-  const noneTxt=none.length?`<p class="nolist"><b>Sans effet démontré :</b> ${none.map(k=>esc(LAB[k][0])).join(', ')}.</p>`:'';
+  const fp=p=>p<0.001?'< 0,001':fmt(p,3);
+  const allRows=Object.entries(E).sort((x,y)=>(y[1].padj<0.05)-(x[1].padj<0.05)||x[1].p-y[1].p).map(([k,e])=>{const [l,u,dec]=LAB[k],ok=e.padj<0.05;
+    return `<tr class="${ok?'':'fade'}"><td>${esc(l)}<span class="unit">${esc(u)}</span></td><td class="n">${ok?'<b>':''}${f2(e.b*stepV,dec)}${ok?'</b>':''}</td>${moved?`<td class="n">${ok?'<b>':''}${f2(e.b*delta,dec)}${ok?'</b>':''}</td>`:''}<td class="n">${fp(e.padj)}</td><td>${ok?'<span class="tg t2">démontré</span>':'<span class="tg t0">non significatif</span>'}</td></tr>`;}).join('');
+  const noneTxt=`<h3 class="eh">Toutes les mesures</h3><div class="tw"><table class="eff"><tr><th>Mesure</th><th class="n">Pour ${esc(stepLab)}</th>${moved?`<th class="n">Avec votre réglage (${f2(delta,ldec)} ${esc(lu)})</th>`:''}<th class="n">p ajusté</th><th>Effet</th></tr>${allRows}</table></div><p class="foot" style="margin-top:6px">Effet démontré si p ajusté &lt; 0,05 (correction FDR sur le nombre de mesures testées). Les effets non significatifs sont montrés pour information et ne sont pas appliqués aux notes.</p>`;
   document.getElementById('wiRes').innerHTML=`<div class="panel">${eff}${noneTxt}</div><div class="panel"><h3 class="eh" style="margin-top:0">Notes du croisement ${esc(name(wi.c))}</h3><p class="foot" style="margin:0 0 6px">Le trait noir marque la note de départ.</p><div class="wires">${rows}</div></div>`;}
 
 /* bornes */
