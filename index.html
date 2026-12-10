@@ -118,12 +118,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.n{white-space:no
 .tile .tc{font-size:12.5px;color:var(--muted)}
 .callout{border-left:4px solid var(--line);background:var(--bg);padding:10px 14px;border-radius:8px;font-size:14.5px}
 .tw{overflow-x:auto}
+.cmp td{vertical-align:middle}.cmp td:first-child{font-weight:600}
+@media (min-width:761px){.cmp td:first-child{white-space:nowrap}}
+@media (max-width:760px){.cmp .xa{display:none}.cmp .xt{display:inline-block;margin:2px 0 0;font-size:10.5px;padding:0 5px;line-height:1.3}.cmp td,.cmp th{font-size:13px;padding:6px 3px}.cmp td.n{white-space:normal}}
+.xt{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#c2410c;border:1.5px solid #c2410c;border-radius:999px;padding:0 7px}
+.callout.warn{border-left-color:#c2410c;margin-top:10px}
+.dgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}
+@media (max-width:760px){.dgs{grid-template-columns:minmax(0,1fr)}}
+.dg .dn{display:block;font-weight:600;font-size:14px;margin:6px 0 0}
+.dg .wrow{grid-template-columns:minmax(0,100px) minmax(0,1fr) 64px;margin:3px 0}
 details.info{margin:2px 0 4px}
 details.info>summary{color:var(--muted);font-size:13.5px;min-height:32px}
 details.info>summary::before{content:"i";font-family:Georgia,serif;font-style:italic;font-size:13px;width:20px;height:20px}
 details.info[open]>summary::before{content:"i"}
 details.info ul{margin:4px 0 0;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:var(--ink)}
 details.info li{margin:2px 0}
+details.info .inf1{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .steps{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
 .steps>div{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px}
 .steps .sn{display:grid;place-items:center;min-width:34px;height:26px;padding:0 6px;border-radius:999px;background:var(--yes);color:var(--card);font-family:Barlow,sans-serif;font-size:14px}
@@ -359,35 +369,46 @@ function renderRes(){
 }
 /* what-if */
 const LEVL={PV:['PV avant abattage','kg',0,5,50,'+50 kg de PV'],GMQ:['GMQ en finition','kg/j',2,0.01,0.1,'+0,1 kg/j de GMQ'],Age:["Âge à l'abattage",'mois',1,0.1,1,'+1 mois']};
-const wi={c:'15x17',L:'GMQ',v:null};
-const wStart=()=>wi.L==='Age'?MODELS.leverRange[wi.c].Age[2]:VAL[wi.c][wi.L];
-function wiVals(){const v=Object.assign({},VAL[wi.c]),d=wi.v-wStart(),E=MODELS.levers[wi.L];
-  if(wi.L!=='Age')v[wi.L]=wi.v;Object.entries(E).forEach(([k,e])=>{if(e.padj<0.05)v[k]=VAL[wi.c][k]+e.b*d;});return v;}
+const wi={cs:['15x17'],L:'Age',d:0};
+const DMAX={PV:150,GMQ:0.4,Age:4};
+const wStart=c=>wi.L==='Age'?MODELS.leverRange[c].Age[2]:VAL[c][wi.L];
+function wiVals(c){const v=Object.assign({},VAL[c]),E=MODELS.levers[wi.L];
+  if(wi.L!=='Age')v[wi.L]=VAL[c][wi.L]+wi.d;Object.entries(E).forEach(([k,e])=>{if(e.padj<0.05)v[k]=VAL[c][k]+e.b*wi.d;});return v;}
 const sc2=(vals,k)=>gmean(act(k).map(b=>des(vals[b.key],b)));
-function renderWiCtrl(){const r=MODELS.leverRange[wi.c][wi.L],[ln,u,dec,step]=LEVL[wi.L];if(wi.v==null)wi.v=wStart();
-  document.getElementById('wiCtrl').innerHTML=`<div class="ctl"><div><span class="lab">Croisement</span><div class="seg" id="wiC">${CROS.map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===wi.c}"><span class="dot" style="background:${COL[c]};margin:0"></span>${esc(MOM[c])}</button>`).join('')}</div></div>
+const f2=(x,dec)=>{const a=Math.abs(x),d=a>0&&a<1?Math.max(dec,2):dec;if(a<0.5*Math.pow(10,-d))return '0';return (x>0?'+':'−')+fmt(a,d);};
+function renderWiCtrl(){const [ln,u,dec,step]=LEVL[wi.L],M=DMAX[wi.L];
+  document.getElementById('wiCtrl').innerHTML=`<div class="ctl"><div><span class="lab">Croisements à comparer</span><div class="seg" id="wiC">${CROS.map(c=>`<button type="button" data-v="${c}" aria-pressed="${wi.cs.includes(c)}"><span class="dot" style="background:${COL[c]};margin:0"></span>${esc(MOM[c])}</button>`).join('')}</div></div>
    <div><span class="lab">Je fais varier</span><div class="seg" id="wiL">${Object.keys(LEVL).map(k=>`<button type="button" data-v="${k}" aria-pressed="${k===wi.L}" title="${esc(LEVL[k][0])}">${({PV:'PV',GMQ:'GMQ',Age:'Âge'})[k]}</button>`).join('')}</div></div></div>
-   <div class="val"><span class="lab">${esc(ln)}</span><span class="wv" id="wiV">${fmt(wi.v,dec)} ${esc(u)}</span><input type="range" id="wiS" min="${(Math.floor(r[0]/step)*step).toFixed(2)}" max="${(Math.ceil(r[1]/step)*step).toFixed(2)}" step="${step}" value="${wi.v}" aria-label="${esc(ln)}"><span class="foot" style="display:block;margin:0">Départ : ${fmt(wStart(),dec)} ${esc(u)} (moyenne du croisement) · <button type="button" id="wiBack" style="all:unset;cursor:pointer;color:var(--yes);font-weight:600;text-decoration:underline">revenir au départ</button></span></div>`;
-  document.querySelectorAll('#wiC button').forEach(b=>b.onclick=()=>{wi.c=b.dataset.v;wi.v=null;renderWiCtrl();renderWiRes();});
-  document.querySelectorAll('#wiL button').forEach(b=>b.onclick=()=>{wi.L=b.dataset.v;wi.v=null;renderWiCtrl();renderWiRes();});
-  const sl=document.getElementById('wiS');sl.oninput=()=>{wi.v=+sl.value;document.getElementById('wiV').textContent=fmt(wi.v,dec)+' '+u;renderWiRes();};
-  document.getElementById('wiBack').onclick=()=>{wi.v=null;renderWiCtrl();renderWiRes();};}
-function renderWiRes(){const nv=wiVals(),ov=VAL[wi.c],E=MODELS.levers[wi.L],[ln,lu,ldec,,stepV,stepLab]=LEVL[wi.L];
-  const delta=wi.v-wStart(),moved=Math.abs(delta)>1e-9;
-  const f2=(x,dec)=>{const a=Math.abs(x),d=a>0&&a<1?Math.max(dec,2):dec;if(a<0.5*Math.pow(10,-d))return '0';return (x>0?'+':'−')+fmt(a,d);};
-  const sig=Object.entries(E).filter(([,e])=>e.padj<0.05).sort((a,b)=>a[1].p-b[1].p),none=Object.keys(E).filter(k=>!(E[k].padj<0.05));
-  const tiles=sig.map(([k,e])=>{const [l,u,dec]=LAB[k];const per=e.b*stepV,now=e.b*delta;
-    return `<div class="tile"><span class="tl">${esc(l)}</span><span class="tv ${e.b>0?'up':'dn'}">${f2(moved?now:per,dec)} <small>${esc(u)}</small></span><span class="tc">${moved?`avec votre réglage (${f2(delta,ldec)} ${esc(lu)})`:`pour ${esc(stepLab)}`}</span>${moved?`<span class="tc">soit ${f2(per,dec)} ${esc(u)} pour ${esc(stepLab)}</span>`:''}</div>`;}).join('');
-  const eff=sig.length?`<h3 class="eh">Effets démontrés</h3><div class="tiles">${tiles}</div>`
-    :`<div class="callout"><b>Aucun effet démontré.</b> Changer ${esc(ln.toLowerCase())} ne modifie aucune autre mesure de façon démontrée.</div>`;
-  const rows=DIMS.map(d=>{const a=sc2(ov,d.k),b=sc2(nv,d.k);const df=Math.round((b-a)*100);
-    return `<div class="wrow"><span>${d.n}</span><div class="trk"><div class="fill" style="width:${(b||0)*100}%;background:${COL[wi.c]}"></div><div class="mk" style="left:calc(${(a||0)*100}% - 1.5px)"></div></div><span class="n">${fmt(b*100)}${df?`<span class="dl ${df>0?'up':'dn'}">${df>0?'+':'−'}${Math.abs(df)}</span>`:''}</span></div>`;}).join('');
+   <div class="val"><span class="lab">${esc(ln)} : même écart pour tous</span><span class="wv" id="wiV">${f2(wi.d,dec)} ${esc(u)}</span><input type="range" id="wiS" min="${-M}" max="${M}" step="${step}" value="${wi.d}" aria-label="Écart de ${esc(ln)}"><span class="foot" style="display:block;margin:0">${fmt(-M,dec)} à +${fmt(M,dec)} ${esc(u)} autour de la moyenne de chaque croisement · <button type="button" id="wiBack" style="all:unset;cursor:pointer;color:var(--yes);font-weight:600;text-decoration:underline">revenir à 0</button></span></div>`;
+  document.querySelectorAll('#wiC button').forEach(b=>b.onclick=()=>{const c=b.dataset.v;if(wi.cs.includes(c)){if(wi.cs.length===1)return;wi.cs=wi.cs.filter(x=>x!==c);}else wi.cs=CROS.filter(x=>x===c||wi.cs.includes(x));renderWiCtrl();renderWiRes();});
+  document.querySelectorAll('#wiL button').forEach(b=>b.onclick=()=>{wi.L=b.dataset.v;wi.d=0;renderWiCtrl();renderWiRes();});
+  const sl=document.getElementById('wiS');sl.oninput=()=>{wi.d=+sl.value;document.getElementById('wiV').textContent=f2(wi.d,dec)+' '+u;renderWiRes();};
+  document.getElementById('wiBack').onclick=()=>{wi.d=0;renderWiCtrl();renderWiRes();};}
+let WINFO=false;
+function renderWiRes(){const E=MODELS.levers[wi.L],[ln,lu,ldec,,stepV,stepLab]=LEVL[wi.L],moved=Math.abs(wi.d)>1e-9;
+  const sig=Object.entries(E).filter(([,e])=>e.padj<0.05).sort((a,b)=>a[1].p-b[1].p);
+  const tiles=sig.map(([k,e])=>{const [l,u,dec]=LAB[k];return `<div class="tile"><span class="tl">${esc(l)}</span><span class="tv">${f2(moved?e.b*wi.d:e.b*stepV,dec)} <small>${esc(u)}</small></span><span class="tc">${moved?`pour ${f2(wi.d,ldec)} ${esc(lu)}`:`pour ${esc(stepLab)}`}, quel que soit le croisement</span></div>`;}).join('');
+  const eff=sig.length?`<h3 class="eh">Effets démontrés</h3><div class="tiles">${tiles}</div>`:`<div class="callout"><b>Aucun effet démontré.</b> Changer ${esc(ln.toLowerCase())} ne modifie aucune autre mesure de façon démontrée.</div>`;
+  /* tableau par croisement : levier et mesures demontrees, depart -> arrivee */
+  const cols=[wi.L].concat(sig.map(([k])=>k).filter(k=>k!==wi.L));
+  const colLab=k=>k==='Age'?["Âge à l'abattage",'mois',1]:LAB[k];
+  const startOf=(c,k)=>k==='Age'?MODELS.leverRange[c].Age[2]:VAL[c][k];
+  const endOf=(c,k)=>k==='Age'?startOf(c,k)+wi.d:wiVals(c)[k];
+  const outRange=c=>{const r=MODELS.leverRange[c][wi.L],x=wStart(c)+wi.d;return x<r[0]-1e-9||x>r[1]+1e-9;};
+  const ctab=`<div class="tw"><table class="cmp"><tr><th>Croisement</th>${cols.map(k=>{const [l,u]=colLab(k);return `<th class="n">${esc(l)}<span class="unit">${esc(u)}</span></th>`;}).join('')}</tr>`+
+    wi.cs.map(c=>`<tr><td><span class="dot" style="background:${COL[c]}"></span>${esc(MOM[c])}<span class="xa"> × Angus</span>${outRange(c)?'<span class="xt">hors plage observée</span>':''}</td>${cols.map(k=>{const dec=colLab(k)[2],a=startOf(c,k),b=endOf(c,k);return `<td class="n">${moved?`<span class="muted">${fmt(a,dec)} →</span> <b>${fmt(b,dec)}</b>`:`<b>${fmt(a,dec)}</b>`}</td>`;}).join('')}</tr>`).join('')+`</table></div>`;
+  const anyOut=wi.cs.some(outRange);
+  const notes=DIMS.map(d=>`<div class="dg"><span class="dn">${d.n}</span>`+wi.cs.map(c=>{const a=sc2(VAL[c],d.k),b=sc2(wiVals(c),d.k),df=Math.round((b-a)*100);
+      return `<div class="wrow"><span>${esc(MOM[c])}</span><div class="trk"><div class="fill" style="width:${(b||0)*100}%;background:${COL[c]}"></div><div class="mk" style="left:calc(${(a||0)*100}% - 1.5px)"></div></div><span class="n">${fmt(b*100)}${df?`<span class="dl ${df>0?'up':'dn'}">${df>0?'+':'−'}${Math.abs(df)}</span>`:''}</span></div>`;}).join('')+`</div>`).join('');
   const fp=p=>p<0.001?'< 0,001':fmt(p,3);
   const allRows=Object.entries(E).sort((x,y)=>(y[1].padj<0.05)-(x[1].padj<0.05)||x[1].p-y[1].p).map(([k,e])=>{const [l,u,dec]=LAB[k],ok=e.padj<0.05;
-    return `<tr class="${ok?'':'fade'}"><td>${esc(l)}<span class="unit">${esc(u)}</span></td><td class="n">${ok?'<b>':''}${f2(e.b*stepV,dec)}${ok?'</b>':''}</td>${moved?`<td class="n">${ok?'<b>':''}${f2(e.b*delta,dec)}${ok?'</b>':''}</td>`:''}<td class="n">${fp(e.padj)}</td><td>${ok?'<span class="tg t2">démontré</span>':'<span class="tg t0">non significatif</span>'}</td></tr>`;}).join('');
-  const noneTxt=`<h3 class="eh">Toutes les mesures</h3><div class="tw"><table class="eff"><tr><th>Mesure</th><th class="n">Pour ${esc(stepLab)}</th>${moved?`<th class="n">Avec votre réglage (${f2(delta,ldec)} ${esc(lu)})</th>`:''}<th class="n">p ajusté</th><th>Effet</th></tr>${allRows}</table></div><p class="foot" style="margin-top:6px">Effet démontré si p ajusté &lt; 0,05 (correction FDR sur le nombre de mesures testées). Les effets non significatifs sont montrés pour information et ne sont pas appliqués aux notes.</p>`;
-  document.getElementById('wiRes').innerHTML=`<div class="panel">${eff}${noneTxt}</div><div class="panel"><h3 class="eh" style="margin-top:0">Notes du croisement ${esc(name(wi.c))}</h3><p class="foot" style="margin:0 0 6px">Le trait noir marque la note de départ.</p><div class="wires">${rows}</div></div>`;}
-
+    return `<tr class="${ok?'':'fade'}"><td>${esc(l)}<span class="unit">${esc(u)}</span></td><td class="n">${ok?'<b>':''}${f2(e.b*stepV,dec)}${ok?'</b>':''}</td>${moved?`<td class="n">${ok?'<b>':''}${f2(e.b*wi.d,dec)}${ok?'</b>':''}</td>`:''}<td class="n">${fp(e.padj)}</td><td>${ok?'<span class="tg t2">démontré</span>':'<span class="tg t0">non significatif</span>'}</td></tr>`;}).join('');
+  const all=`<h3 class="eh">Toutes les mesures</h3><p class="foot" style="margin:0 0 6px">Effets communs aux trois croisements : l'essai ne montre pas de croisement qui réagit différemment.</p><div class="tw"><table class="eff"><tr><th>Mesure</th><th class="n">Pour ${esc(stepLab)}</th>${moved?`<th class="n">Pour ${f2(wi.d,ldec)} ${esc(lu)}</th>`:''}<th class="n">p ajusté</th><th>Effet</th></tr>${allRows}</table></div><p class="foot" style="margin-top:6px">Effet démontré si p ajusté &lt; 0,05 (correction FDR). Les effets non significatifs sont montrés pour information et ne sont pas appliqués.</p>`;
+  document.getElementById('wiRes').innerHTML=`<div class="panel"><h3 class="eh" style="margin-top:0">Comparaison des croisements</h3>${ctab}<details class="info" id="wiInfo" ${WINFO?'open':''}><summary>Valeur de départ</summary><p class="inf1">Moyenne du croisement, génisses et bœufs à parts égales. Le curseur ajoute le même écart à tous.</p></details>${anyOut?`<div class="callout warn">Au moins un croisement sort de la plage observée dans l'essai : au-delà, le résultat est une extrapolation.</div>`:''}</div>
+    <div class="panel">${eff}</div>
+    <div class="panel"><h3 class="eh" style="margin-top:0">Notes sur 100</h3><p class="foot" style="margin:0 0 6px">Le trait noir marque la note de départ de chaque croisement.</p><div class="dgs">${notes}</div></div>
+    <div class="panel">${all}</div>`;}
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='wiInfo')WINFO=e.target.open;},true);
 /* bornes */
 const ORIG=B.map(b=>({key:b.key,lo:b.lo,hi:b.hi}));
 const OBS=Object.fromEntries(B.map(b=>{const v=DATA.map(r=>r[b.key]).filter(x=>x!=null);return [b.key,[Math.min(...v),Math.max(...v)]];}));
