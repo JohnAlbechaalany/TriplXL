@@ -94,11 +94,37 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.n{white-space:nowrap}
 .ok{display:block;font-size:12px;font-weight:700;color:var(--yes)}
 .foot{font-size:13px;color:var(--muted);margin:14px 0 0}
-.top2{display:block;margin-bottom:12px}
-.ov{margin:14px auto 0;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 4px;transition:transform .25s ease,box-shadow .25s ease;transform-origin:center top;position:relative;z-index:1}
-@media (hover:hover){.ov:hover,.ov:focus-visible{transform:scale(1.35);box-shadow:0 12px 32px rgba(0,0,0,.16);z-index:5}}
-.ov:focus-visible{outline:3px solid var(--yes);outline-offset:2px}
-.ov figcaption{font-size:12.5px;font-weight:600;color:var(--muted)}
+.top2{display:block;margin-bottom:14px}
+.tabbar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.tabbar .in{display:flex;gap:4px;overflow-x:auto}
+.tabbar button{flex:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px 10px;cursor:pointer;white-space:nowrap}
+.tabbar button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--yes)}
+.tabbar button:hover{color:var(--ink)}
+@media (max-width:560px){.tabbar .lg{display:none}.tabbar button{padding:12px 10px 10px}}
+.tabbar button:focus-visible{outline:3px solid var(--yes);outline-offset:-3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.ph{font-size:21px;margin:0 0 2px}
+.lead{margin:0 0 10px;color:var(--muted);font-size:14.5px;max-width:760px}
+.panel>.eh:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.tile .tl{font-size:13.5px;font-weight:600;color:var(--muted)}
+.tile .tv{font-family:Barlow,sans-serif;font-size:28px;font-weight:700;line-height:1.1;color:var(--ink)}
+.tile .tv small{font-size:14px;font-weight:600;color:var(--muted)}
+.tile .tc{font-size:12.5px;color:var(--muted)}
+.callout{border-left:4px solid var(--line);background:var(--bg);padding:10px 14px;border-radius:8px;font-size:14.5px}
+.nolist{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.bhd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:focus-visible,.lnk:focus-visible{outline:3px solid var(--yes);outline-offset:2px}
+.lnk{font:inherit;font-size:13px;background:none;border:0;color:var(--yes);font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+.btab{table-layout:fixed}.btab th:nth-child(1){width:34%}.btab th:nth-child(2){width:17%}.btab th:nth-child(3),.btab th:nth-child(4){width:13%}.btab th:nth-child(5){width:15%}.btab th:nth-child(6){width:8%}
+.btab td{vertical-align:middle}.btab td.sens{font-size:13px;color:var(--muted);white-space:nowrap}
+.btab input{width:92px;font:inherit;font-size:14px;text-align:right;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btab input:focus{outline:2px solid var(--yes);border-color:var(--yes)}
+.btab tr.mod input{border-color:var(--s2)}
+@media (max-width:640px){.btab th:nth-child(1){width:auto}.btab th:nth-child(2),.btab td.sens,.btab th:nth-child(5),.btab td:nth-child(5){display:none}.btab input{width:74px}}
+.plan .sep{opacity:.5}.plan .tot{flex-basis:100%;opacity:.9}.plan .cn{font-size:15px;margin-left:2px}
 .rad svg{display:block;width:100%;height:auto;overflow:visible}
 .rad text{fill:var(--muted);font-size:11px}
 .dz{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:4px}.dz .rad{max-width:340px;margin:0 auto;width:100%}
@@ -132,21 +158,38 @@ tr.off td:not(.ck){opacity:.45}
 .itrk{height:8px;background:var(--track);border-radius:4px;overflow:hidden}.itrk div{height:100%;background:var(--ink);border-radius:4px}
 .sl{display:block;font-size:14px;margin-top:8px}.sl input{width:100%;accent-color:var(--yes);height:28px}
 </style>
+<nav class="tabbar" aria-label="Sections"><div class="in" role="tablist">
+  <button type="button" role="tab" id="t-cmp" aria-controls="p-cmp" aria-selected="true">Comparer<span class="lg"> les croisements</span></button>
+  <button type="button" role="tab" id="t-sim" aria-controls="p-sim" aria-selected="false">Simulateur</button>
+  <button type="button" role="tab" id="t-bnd" aria-controls="p-bnd" aria-selected="false">Bornes des notes</button>
+</div></nav>
 <main><div class="in">
-  <div class="top2">
-    <div>
+  <section id="p-cmp" role="tabpanel" aria-labelledby="t-cmp">
+    <div class="top2">
       <div class="choose-t">Croisements à comparer</div>
       <div class="choose" id="choose"></div>
       <div class="hint" id="hint"></div>
-      <p class="foot" style="margin-top:4px">Notes sur 100 : 0 = le moins favorable, 100 = le plus favorable, selon les bornes fixées par l'équipe. « Différence démontrée » : écart trop grand pour être dû au hasard, en tenant compte du sexe et du lot d'abattage. Moyennes génisses et bœufs confondus. Dans « Détail des mesures », décochez une variable pour la retirer de la note.</p>
+      <p class="foot" style="margin-top:2px">Notes sur 100 : 0 = le moins favorable, 100 = le plus favorable, selon les bornes de l'onglet « Bornes des notes ». « Différence démontrée » : écart trop grand pour être dû au hasard, en tenant compte du sexe et du lot d'abattage. Moyennes génisses et bœufs confondus. Dans « Détail des mesures », décochez une variable pour la retirer de la note.</p>
     </div>
-    <figure class="ov" tabindex="0"><figcaption>Vue d'ensemble</figcaption><div id="radar"></div></figure>
-  </div>
-  <div class="res" id="res"></div>
-  <details class="whatif" id="whatif"><summary>Et si… on change le PV, le GMQ ou l'âge à l'abattage ?</summary>
-    <div class="wic" id="wiCtrl"></div><div id="wiRes"></div>
-    <p class="foot" style="margin-top:8px">Effets moyens observés dans l'essai, à croisement, sexe et lot d'abattage égaux. Seuls les effets démontrés (corrigés pour le nombre de mesures testées) sont appliqués. Ce sont des liens observés, pas des preuves de cause. Le curseur reste dans la plage observée pour ce croisement.</p>
-  </details>
+    <div class="res" id="res"></div>
+  </section>
+  <section id="p-sim" role="tabpanel" aria-labelledby="t-sim" hidden>
+    <div class="panel">
+      <h2 class="ph">Simulateur</h2>
+      <p class="lead">Que devient un croisement si l'on change son PV, son GMQ ou son âge à l'abattage ?</p>
+      <div class="wic" id="wiCtrl"></div>
+    </div>
+    <div id="wiRes"></div>
+    <p class="foot">Effets moyens observés dans l'essai, à croisement, sexe et lot d'abattage égaux. Seuls les effets démontrés (corrigés pour le nombre de mesures testées) sont appliqués. Ce sont des liens observés, pas des preuves de cause. Le curseur reste dans la plage observée pour ce croisement.</p>
+  </section>
+  <section id="p-bnd" role="tabpanel" aria-labelledby="t-bnd" hidden>
+    <div class="panel">
+      <div class="bhd"><div><h2 class="ph">Bornes des notes</h2>
+      <p class="lead">Chaque mesure est convertie en note de 0 à 100 entre deux valeurs : celle qui vaut 0 (la moins favorable) et celle qui vaut 100 (la plus favorable). Modifiez-les ici : les notes et les tests de l'onglet « Comparer » sont recalculés aussitôt.</p></div>
+      <button type="button" class="btn" id="bReset">Revenir aux bornes de l'équipe</button></div>
+      <div id="bnd"></div>
+    </div>
+  </section>
 </div></main>
 
 <script>
@@ -238,11 +281,7 @@ function radar(axes,series,size,raws){const W=size,H=Math.round(size*0.78),cx=W/
 /* plan */
 const N=DATA.length,F=DATA.filter(r=>r.Sexe==='F').length,cnt=c=>DATA.filter(r=>r.Croisement===c).length;
 document.getElementById('plan').innerHTML=`
- <div class="box"><div class="grp"><span class="lab">Mères</span>${CROS.map(c=>`<span><span class="dot" style="background:${COL[c]}"></span>${MOM[c]} <span style="opacity:.75">(${cnt(c)})</span></span>`).join('')}</div></div>
- <span class="op" aria-hidden="true">×</span>
- <div class="box"><div class="grp"><span class="lab">Père</span><b>Angus</b></div></div>
- <span class="op" aria-hidden="true">→</span>
- <div class="box"><div class="grp"><span><b>${N}</b> bovins croisés : ${F} génisses, ${N-F} bœufs</span></div></div>`;
+ <div class="box"><div class="grp"><span class="lab">Croisements (mère × père Angus)</span>${CROS.map(c=>`<span><span class="dot" style="background:${COL[c]}"></span>${esc(name(c))} <b class="cn">${cnt(c)}</b></span>`).join('')}<span class="tot"><b>${N}</b> au total : ${F} génisses, ${N-F} bœufs</span></div></div>`;
 
 /* choose */
 const host=document.getElementById('choose');
@@ -262,8 +301,6 @@ function say(d){
 }
 const OPEN={};
 function renderRes(){
-  const DR=Object.fromEntries(DIMS.map(d=>[d.k,dimRange(d.k)]));
-  document.getElementById('radar').innerHTML=radar(DIMS.map(d=>d.s),sel.map(c=>[c,DIMS.map(d=>sc01(score(c,d.k),DR[d.k]))]),300,sel.map(c=>DIMS.map(d=>score(c,d.k))));
   const host=document.getElementById('res');
   host.innerHTML=DIMS.map(d=>{const yes=PADJ[d.k]<0.05,bs=B.filter(b=>b.dim===d.k),na=act(d.k).length;
     const bars=sel.map(c=>{const v=score(c,d.k);return `<div class="row"><span class="nm">${esc(MOM[c])}</span><div class="trk"><div class="fill" style="width:${(v||0)*100}%;background:${COL[c]}"></div></div><span class="n">${fmt(v*100)}</span></div>`;}).join('');
@@ -300,24 +337,45 @@ function renderWiCtrl(){const r=MODELS.leverRange[wi.c][wi.L],[ln,u,dec,step]=LE
   document.querySelectorAll('#wiL button').forEach(b=>b.onclick=()=>{wi.L=b.dataset.v;wi.v=null;renderWiCtrl();renderWiRes();});
   const sl=document.getElementById('wiS');sl.oninput=()=>{wi.v=+sl.value;document.getElementById('wiV').textContent=fmt(wi.v,dec)+' '+u;renderWiRes();};
   document.getElementById('wiBack').onclick=()=>{wi.v=null;renderWiCtrl();renderWiRes();};}
-function renderWiRes(){const nv=wiVals(),ov=VAL[wi.c],E=MODELS.levers[wi.L];
+function renderWiRes(){const nv=wiVals(),ov=VAL[wi.c],E=MODELS.levers[wi.L],[ln,lu,ldec,,stepV,stepLab]=LEVL[wi.L];
+  const delta=wi.v-wStart(),moved=Math.abs(delta)>1e-9;
+  const f2=(x,dec)=>{const a=Math.abs(x),d=a>0&&a<1?Math.max(dec,2):dec;if(a<0.5*Math.pow(10,-d))return '0';return (x>0?'+':'−')+fmt(a,d);};
+  const sig=Object.entries(E).filter(([,e])=>e.padj<0.05).sort((a,b)=>a[1].p-b[1].p),none=Object.keys(E).filter(k=>!(E[k].padj<0.05));
+  const tiles=sig.map(([k,e])=>{const [l,u,dec]=LAB[k];const per=e.b*stepV,now=e.b*delta;
+    return `<div class="tile"><span class="tl">${esc(l)}</span><span class="tv ${e.b>0?'up':'dn'}">${f2(moved?now:per,dec)} <small>${esc(u)}</small></span><span class="tc">${moved?`avec votre réglage (${f2(delta,ldec)} ${esc(lu)})`:`pour ${esc(stepLab)}`}</span>${moved?`<span class="tc">soit ${f2(per,dec)} ${esc(u)} pour ${esc(stepLab)}</span>`:''}</div>`;}).join('');
+  const eff=sig.length?`<h3 class="eh">Effets démontrés</h3><div class="tiles">${tiles}</div>`
+    :`<div class="callout"><b>Aucun effet démontré.</b> Changer ${esc(ln.toLowerCase())} ne modifie aucune autre mesure de façon démontrée.</div>`;
   const rows=DIMS.map(d=>{const a=sc2(ov,d.k),b=sc2(nv,d.k);const df=Math.round((b-a)*100);
     return `<div class="wrow"><span>${d.n}</span><div class="trk"><div class="fill" style="width:${(b||0)*100}%;background:${COL[wi.c]}"></div><div class="mk" style="left:calc(${(a||0)*100}% - 1.5px)"></div></div><span class="n">${fmt(b*100)}${df?`<span class="dl ${df>0?'up':'dn'}">${df>0?'+':'−'}${Math.abs(df)}</span>`:''}</span></div>`;}).join('');
-  const delta=wi.v-wStart(),moved=Math.abs(delta)>1e-9,stepV=LEVL[wi.L][4];
-  const f2=(x,dec)=>{const a=Math.abs(x),d=a>0&&a<1?Math.max(dec,2):dec;if(a<0.5*Math.pow(10,-d))return '≈ 0';return (x>0?'+':'−')+fmt(a,d);};
-  const rowsE=Object.entries(E).map(([k,e])=>({k,e,lab:e.padj<0.05?2:0})).sort((a,b)=>b.lab-a.lab||a.e.p-b.e.p);
-  const TAG=['<span class="tg t0">pas d\'effet net</span>','','<span class="tg t2">démontré</span>'];
-  const head=`<tr><th>Mesure</th><th class="n">Pour ${esc(LEVL[wi.L][5])}</th>${moved?`<th class="n">Avec votre réglage (${f2(delta,LEVL[wi.L][2])} ${esc(LEVL[wi.L][1])})</th>`:''}<th>Effet</th></tr>`;
-  const tr=({k,e,lab})=>{const [l,u,dec]=LAB[k];return `<tr class="${lab?'':'fade'}"><td>${esc(l)}<span class="unit">${esc(u)}</span></td><td class="n">${f2(e.b*stepV,dec)}</td>${moved?`<td class="n"><b>${f2(e.b*delta,dec)}</b></td>`:''}<td>${TAG[lab]}</td></tr>`;};
-  const main=rowsE.filter(r=>r.lab>0),rest=rowsE.filter(r=>r.lab===0);
-  const list=`<h3 class="eh">Les mesures qui bougent</h3>`+(main.length?`<table class="eff">${head}${main.map(tr).join('')}</table>`:`<p class="say">Aucune mesure ne bouge de façon démontrée.</p>`)+
-    (rest.length?`<details class="more" id="wiRest" ${WIREST?'open':''}><summary>Voir les ${rest.length} autres mesures (pas d'effet net)</summary><table class="eff">${head}${rest.map(tr).join('')}</table></details>`:'')+
-    `<p class="foot" style="margin-top:6px">Les notes sur 100 ci-dessus n'appliquent que les effets démontrés.${Object.values(E).some(e=>e.padj<0.05)?'':' '+esc(LEVL[wi.L][0])+" n'a d'effet démontré sur aucune autre mesure."}</p>`;
-  document.getElementById('wiRes').innerHTML=`<div class="wires">${rows}</div>${list}`;
-  const dr=document.getElementById('wiRest');if(dr)dr.addEventListener('toggle',()=>{WIREST=dr.open;});}
-let WIREST=false;
+  const noneTxt=none.length?`<p class="nolist"><b>Sans effet démontré :</b> ${none.map(k=>esc(LAB[k][0])).join(', ')}.</p>`:'';
+  document.getElementById('wiRes').innerHTML=`<div class="panel">${eff}${noneTxt}</div><div class="panel"><h3 class="eh" style="margin-top:0">Notes du croisement ${esc(name(wi.c))}</h3><p class="foot" style="margin:0 0 6px">Le trait noir marque la note de départ.</p><div class="wires">${rows}</div></div>`;}
+
+/* bornes */
+const ORIG=B.map(b=>({key:b.key,lo:b.lo,hi:b.hi}));
+const OBS=Object.fromEntries(B.map(b=>{const v=DATA.map(r=>r[b.key]).filter(x=>x!=null);return [b.key,[Math.min(...v),Math.max(...v)]];}));
+const numIn=v=>{const x=parseFloat(String(v).replace(',','.').replace('−','-'));return isFinite(x)?x:null;};
+function setRng(b){const v=DATA.map(r=>des(r[b.key],b)).filter(x=>x!=null);RNG[b.key]=[Math.min(...v),Math.max(...v)];}
+function renderBnd(){const host=document.getElementById('bnd');
+  host.innerHTML=DIMS.map(d=>`<h3 class="eh">${d.n}</h3><table class="btab"><tr><th>Mesure</th><th>Sens</th><th class="n">Note 0 à</th><th class="n">Note 100 à</th><th class="n">Observé chez les animaux</th><th></th></tr>`+
+    B.filter(b=>b.dim===d.k).map(b=>{const [l,u,dec]=LAB[b.key],o=ORIG.find(x=>x.key===b.key),mod=o.lo!==b.lo||o.hi!==b.hi,dp=Math.max(dec,1);
+      return `<tr class="${mod?'mod':''}"><td>${esc(l)}<span class="unit">${esc(u)}</span></td><td class="sens">${b.hi>=b.lo?'↑ plus haut = mieux':'↓ plus bas = mieux'}</td>
+      <td class="n"><input type="text" inputmode="decimal" data-k="${b.key}" data-f="lo" value="${fmt(b.lo,dp)}" aria-label="${esc(l)} : valeur qui vaut 0"></td>
+      <td class="n"><input type="text" inputmode="decimal" data-k="${b.key}" data-f="hi" value="${fmt(b.hi,dp)}" aria-label="${esc(l)} : valeur qui vaut 100"></td>
+      <td class="n muted">${fmt(OBS[b.key][0],dp)} à ${fmt(OBS[b.key][1],dp)}</td>
+      <td>${mod?`<button type="button" class="lnk" data-r="${b.key}">rétablir</button>`:''}</td></tr>`;}).join('')+'</table>').join('')+
+    `<p class="hint" id="bMsg"></p>`;
+  host.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const b=B.find(x=>x.key===inp.dataset.k),v=numIn(inp.value),other=inp.dataset.f==='lo'?b.hi:b.lo;
+    if(v==null||v===other){document.getElementById('bMsg').textContent='Valeur non valide : les deux bornes doivent être deux nombres différents.';inp.value=fmt(b[inp.dataset.f],Math.max(LAB[b.key][2],1));return;}
+    b[inp.dataset.f]=v;setRng(b);update();renderBnd();});
+  host.querySelectorAll('button[data-r]').forEach(bt=>bt.onclick=()=>{const b=B.find(x=>x.key===bt.dataset.r),o=ORIG.find(x=>x.key===b.key);b.lo=o.lo;b.hi=o.hi;setRng(b);update();renderBnd();});}
+document.getElementById('bReset').onclick=()=>{B.forEach(b=>{const o=ORIG.find(x=>x.key===b.key);b.lo=o.lo;b.hi=o.hi;setRng(b);});update();renderBnd();};
+/* onglets */
+const TABS=['cmp','sim','bnd'];
+function showTab(t){TABS.forEach(x=>{const on=x===t;document.getElementById('t-'+x).setAttribute('aria-selected',on);document.getElementById('p-'+x).hidden=!on;});}
+TABS.forEach((t,i)=>{const b=document.getElementById('t-'+t);b.onclick=()=>showTab(t);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];showTab(n);document.getElementById('t-'+n).focus();}};});
 function update(){runTests();renderRes();renderWiRes();}
-renderWiCtrl();
+renderWiCtrl();renderBnd();
 renderChoose();update();
 window.__ts={VAL,score,PADJ:()=>PADJ,TEST:()=>TEST,setSel:s=>{sel=s;renderChoose();update();},setOn:(k,v)=>{ON[k]=v;update();}};
 }
