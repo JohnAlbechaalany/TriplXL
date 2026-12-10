@@ -44,8 +44,9 @@ h1,h2,h3,.wm{font-family:Barlow,system-ui,sans-serif}
 
 <style>
 .plan{background:var(--green);color:var(--on)}
-.plan .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:10px;padding-block:12px}
-@media (max-width:760px){.plan .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.1fr);align-items:center;gap:8px;padding-block:12px}
+.kop{font-family:Barlow,sans-serif;font-size:24px;font-weight:700;opacity:.6;text-align:center}
+@media (max-width:760px){.plan .in{grid-template-columns:repeat(3,minmax(0,1fr))}.kop{display:none}.kpi.tot{grid-column:1/-1;flex-direction:row;align-items:center}.kpi{padding:8px 8px 8px 13px;gap:2px;flex-direction:column;align-items:flex-start}.kpi .kv{font-size:24px}.kpi .kl{font-size:12.5px}.kpi .kx{font-size:12px}.kpi.tot{gap:10px}}
 .kpi{position:relative;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 14px 10px 18px;overflow:hidden}
 .kpi .kb{position:absolute;left:0;top:0;bottom:0;width:5px}
 .kpi .kv{font-family:Barlow,sans-serif;font-size:30px;font-weight:700;line-height:1}
@@ -146,7 +147,15 @@ tr.off td:not(.ck){opacity:.45}
 .unit{font-size:12px;color:var(--muted);display:block}
 .whatif{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 14px}
 .whatif>summary{font-size:17px;font-family:Barlow,system-ui,sans-serif}
-.wic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:6px 0 4px}
+.wic{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 28px;margin:8px 0 4px;align-items:start}
+.wic .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.wic .seg button{border:0;border-radius:0;border-right:1.5px solid var(--line);justify-content:center;min-height:42px;padding:6px 8px;background:transparent;font-size:14px;text-align:center}
+.wic .seg button:last-child{border-right:0}
+.wic .seg button[aria-pressed=true]{background:var(--yes);color:var(--card);font-weight:700}
+.wic .seg button[aria-pressed=true] .dot{box-shadow:0 0 0 2px var(--card)}
+.wic .ctl{display:grid;gap:12px}
+@media (max-width:760px){.wic{grid-template-columns:minmax(0,1fr)}.wic .seg button{font-size:13px;padding:6px 4px}.wic .seg .dot{display:none}}
+.wic .val{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 @media (max-width:760px){.wic{grid-template-columns:minmax(0,1fr)}}
 .wic .lab{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -302,8 +311,9 @@ function radar(axes,series,size,raws){const W=size,H=Math.round(size*0.78),cx=W/
 /* plan */
 const N=DATA.length,F=DATA.filter(r=>r.Sexe==='F').length,cnt=c=>DATA.filter(r=>r.Croisement===c).length;
 document.getElementById('plan').innerHTML=`
- ${CROS.map(c=>`<div class="kpi"><span class="kb" style="background:${COL[c]}"></span><span class="kv">${cnt(c)}</span><span class="kl">${esc(MOM[c])} <span class="kx">× Angus</span></span></div>`).join('')}
- <div class="kpi tot"><span class="kv">${N}</span><span class="kl">bovins croisés<span class="ks">${F} génisses · ${N-F} bœufs</span></span></div>`;
+ ${CROS.map((c,i)=>`${i?'<span class="kop" aria-hidden="true">+</span>':''}<div class="kpi"><span class="kb" style="background:${COL[c]}"></span><span class="kv">${cnt(c)}</span><span class="kl">${esc(MOM[c])} <span class="kx">× Angus</span></span></div>`).join('')}
+ <span class="kop" aria-hidden="true">=</span>
+ <div class="kpi tot"><span class="kv">${N}</span><span class="kl">au total<span class="ks">${F} génisses · ${N-F} bœufs</span></span></div>`;
 
 /* choose */
 const host=document.getElementById('choose');
@@ -352,9 +362,9 @@ function wiVals(){const v=Object.assign({},VAL[wi.c]),d=wi.v-wStart(),E=MODELS.l
   if(wi.L!=='Age')v[wi.L]=wi.v;Object.entries(E).forEach(([k,e])=>{if(e.padj<0.05)v[k]=VAL[wi.c][k]+e.b*d;});return v;}
 const sc2=(vals,k)=>gmean(act(k).map(b=>des(vals[b.key],b)));
 function renderWiCtrl(){const r=MODELS.leverRange[wi.c][wi.L],[ln,u,dec,step]=LEVL[wi.L];if(wi.v==null)wi.v=wStart();
-  document.getElementById('wiCtrl').innerHTML=`<div><span class="lab">Croisement</span><div class="seg" id="wiC">${CROS.map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===wi.c}"><span class="dot" style="background:${COL[c]};margin:0"></span>${esc(MOM[c])}</button>`).join('')}</div></div>
-   <div><span class="lab">Je fais varier</span><div class="seg" id="wiL">${Object.keys(LEVL).map(k=>`<button type="button" data-v="${k}" aria-pressed="${k===wi.L}">${esc(LEVL[k][0])}</button>`).join('')}</div></div>
-   <div><span class="lab">${esc(ln)}</span><span class="wv" id="wiV">${fmt(wi.v,dec)} ${esc(u)}</span><input type="range" id="wiS" min="${(Math.floor(r[0]/step)*step).toFixed(2)}" max="${(Math.ceil(r[1]/step)*step).toFixed(2)}" step="${step}" value="${wi.v}" aria-label="${esc(ln)}"><span class="foot" style="display:block;margin:0">Départ : ${fmt(wStart(),dec)} ${esc(u)} (moyenne du croisement) · <button type="button" id="wiBack" style="all:unset;cursor:pointer;color:var(--yes);font-weight:600;text-decoration:underline">revenir au départ</button></span></div>`;
+  document.getElementById('wiCtrl').innerHTML=`<div class="ctl"><div><span class="lab">Croisement</span><div class="seg" id="wiC">${CROS.map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===wi.c}"><span class="dot" style="background:${COL[c]};margin:0"></span>${esc(MOM[c])}</button>`).join('')}</div></div>
+   <div><span class="lab">Je fais varier</span><div class="seg" id="wiL">${Object.keys(LEVL).map(k=>`<button type="button" data-v="${k}" aria-pressed="${k===wi.L}" title="${esc(LEVL[k][0])}">${({PV:'PV',GMQ:'GMQ',Age:'Âge'})[k]}</button>`).join('')}</div></div></div>
+   <div class="val"><span class="lab">${esc(ln)}</span><span class="wv" id="wiV">${fmt(wi.v,dec)} ${esc(u)}</span><input type="range" id="wiS" min="${(Math.floor(r[0]/step)*step).toFixed(2)}" max="${(Math.ceil(r[1]/step)*step).toFixed(2)}" step="${step}" value="${wi.v}" aria-label="${esc(ln)}"><span class="foot" style="display:block;margin:0">Départ : ${fmt(wStart(),dec)} ${esc(u)} (moyenne du croisement) · <button type="button" id="wiBack" style="all:unset;cursor:pointer;color:var(--yes);font-weight:600;text-decoration:underline">revenir au départ</button></span></div>`;
   document.querySelectorAll('#wiC button').forEach(b=>b.onclick=()=>{wi.c=b.dataset.v;wi.v=null;renderWiCtrl();renderWiRes();});
   document.querySelectorAll('#wiL button').forEach(b=>b.onclick=()=>{wi.L=b.dataset.v;wi.v=null;renderWiCtrl();renderWiRes();});
   const sl=document.getElementById('wiS');sl.oninput=()=>{wi.v=+sl.value;document.getElementById('wiV').textContent=fmt(wi.v,dec)+' '+u;renderWiRes();};
