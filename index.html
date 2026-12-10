@@ -44,12 +44,15 @@ h1,h2,h3,.wm{font-family:Barlow,system-ui,sans-serif}
 
 <style>
 .plan{background:var(--green);color:var(--on)}
-.plan .in{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;padding-block:9px;font-size:14px}
-.plan .grp{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
-.plan .lab{font-size:12.5px;opacity:.75;font-weight:600}
-.plan b{font-family:Barlow,sans-serif;font-size:18px}
-.plan .op{font-family:Barlow,sans-serif;font-size:20px;font-weight:700;opacity:.8}
-.plan .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:5px 10px}
+.plan .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:10px;padding-block:12px}
+@media (max-width:760px){.plan .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{position:relative;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 14px 10px 18px;overflow:hidden}
+.kpi .kb{position:absolute;left:0;top:0;bottom:0;width:5px}
+.kpi .kv{font-family:Barlow,sans-serif;font-size:30px;font-weight:700;line-height:1}
+.kpi .kl{font-size:14px;font-weight:600;line-height:1.25}
+.kpi .kx{display:block;font-weight:400;opacity:.75;font-size:13px}
+.kpi .ks{display:block;font-size:12.5px;font-weight:400;opacity:.75}
+.kpi.tot{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
 </style>
 <section class="plan" aria-label="Plan de l'essai"><div class="in" id="plan"></div></section>
 
@@ -114,8 +117,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.n{white-space:no
 .tile .tc{font-size:12.5px;color:var(--muted)}
 .callout{border-left:4px solid var(--line);background:var(--bg);padding:10px 14px;border-radius:8px;font-size:14.5px}
 .tw{overflow-x:auto}
+details.info{margin:2px 0 4px}
+details.info>summary{color:var(--muted);font-size:13.5px;min-height:32px}
+details.info>summary::before{content:"i";font-family:Georgia,serif;font-style:italic;font-size:13px;width:20px;height:20px}
+details.info[open]>summary::before{content:"i"}
+details.info ul{margin:4px 0 0;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:var(--ink)}
+details.info li{margin:2px 0}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.steps>div{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px}
+.steps .sn{display:grid;place-items:center;min-width:34px;height:26px;padding:0 6px;border-radius:999px;background:var(--yes);color:var(--card);font-family:Barlow,sans-serif;font-size:14px}
 .nolist{font-size:13.5px;color:var(--muted);margin:12px 0 0}
-.bhd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.bhd{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .btn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:focus-visible,.lnk:focus-visible{outline:3px solid var(--yes);outline-offset:2px}
 .lnk{font:inherit;font-size:13px;background:none;border:0;color:var(--yes);font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
@@ -170,7 +182,11 @@ tr.off td:not(.ck){opacity:.45}
       <div class="choose-t">Croisements à comparer</div>
       <div class="choose" id="choose"></div>
       <div class="hint" id="hint"></div>
-      <p class="foot" style="margin-top:2px">Notes sur 100 : 0 = le moins favorable, 100 = le plus favorable, selon les bornes de l'onglet « Bornes des notes ». « Différence démontrée » : écart trop grand pour être dû au hasard, en tenant compte du sexe et du lot d'abattage. Moyennes génisses et bœufs confondus. Dans « Détail des mesures », décochez une variable pour la retirer de la note.</p>
+      <details class="info"><summary>Comment lire les notes</summary><ul>
+        <li><b>Note sur 100</b> : 0 = le moins favorable, 100 = le plus favorable, selon l'onglet « Bornes des notes ».</li>
+        <li><b>Différence démontrée</b> : écart trop grand pour être dû au hasard, à sexe et lot d'abattage égaux.</li>
+        <li><b>Moyennes</b> génisses et bœufs confondus.</li>
+        <li><b>Détail des mesures</b> : décochez une mesure pour la retirer de la note.</li></ul></details>
     </div>
     <div class="res" id="res"></div>
   </section>
@@ -181,13 +197,17 @@ tr.off td:not(.ck){opacity:.45}
       <div class="wic" id="wiCtrl"></div>
     </div>
     <div id="wiRes"></div>
-    <p class="foot">Effets moyens observés dans l'essai, à croisement, sexe et lot d'abattage égaux. Seuls les effets démontrés (corrigés pour le nombre de mesures testées) sont appliqués. Ce sont des liens observés, pas des preuves de cause. Le curseur reste dans la plage observée pour ce croisement.</p>
+    <details class="info"><summary>Comment fonctionne le simulateur</summary><ul>
+      <li>Effets moyens observés dans l'essai, à croisement, sexe et lot d'abattage égaux.</li>
+      <li>Seuls les effets démontrés (p ajusté &lt; 0,05) sont appliqués aux notes.</li>
+      <li>Ce sont des liens observés, pas des preuves de cause.</li>
+      <li>Le curseur reste dans la plage observée pour ce croisement.</li></ul></details>
   </section>
   <section id="p-bnd" role="tabpanel" aria-labelledby="t-bnd" hidden>
     <div class="panel">
-      <div class="bhd"><div><h2 class="ph">Bornes des notes</h2>
-      <p class="lead">Chaque mesure est convertie en note de 0 à 100 entre deux valeurs : celle qui vaut 0 (la moins favorable) et celle qui vaut 100 (la plus favorable). Modifiez-les ici : les notes et les tests de l'onglet « Comparer » sont recalculés aussitôt.</p></div>
+      <div class="bhd"><h2 class="ph">Bornes des notes</h2>
       <button type="button" class="btn" id="bReset">Revenir aux bornes de l'équipe</button></div>
+      <div class="steps"><div><span class="sn">0</span>valeur la moins favorable</div><div><span class="sn">100</span>valeur la plus favorable</div><div><span class="sn">⟳</span>« Comparer » se recalcule aussitôt</div></div>
       <div id="bnd"></div>
     </div>
   </section>
@@ -285,7 +305,8 @@ function radar(axes,series,size,raws){const W=size,H=Math.round(size*0.78),cx=W/
 /* plan */
 const N=DATA.length,F=DATA.filter(r=>r.Sexe==='F').length,cnt=c=>DATA.filter(r=>r.Croisement===c).length;
 document.getElementById('plan').innerHTML=`
- <div class="box"><div class="grp"><span class="lab">Croisements (mère × père Angus)</span>${CROS.map(c=>`<span><span class="dot" style="background:${COL[c]}"></span>${esc(name(c))} <b class="cn">${cnt(c)}</b></span>`).join('')}<span class="tot"><b>${N}</b> au total : ${F} génisses, ${N-F} bœufs</span></div></div>`;
+ ${CROS.map(c=>`<div class="kpi"><span class="kb" style="background:${COL[c]}"></span><span class="kv">${cnt(c)}</span><span class="kl">${esc(MOM[c])} <span class="kx">× Angus</span></span></div>`).join('')}
+ <div class="kpi tot"><span class="kv">${N}</span><span class="kl">bovins croisés<span class="ks">${F} génisses · ${N-F} bœufs</span></span></div>`;
 
 /* choose */
 const host=document.getElementById('choose');
